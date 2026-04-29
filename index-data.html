@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI — Data Intelligence Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#060d1f',
+                        navyLight: '#0d1a35',
+                        navyCard: '#0c1628',
+                        amber: '#f59e0b',
+                        amberLight: '#fbbf24',
+                        amberDim: 'rgba(245,158,11,0.15)',
+                    },
+                    fontFamily: { sans: ['Space Grotesk', 'sans-serif'], mono: ['Space Mono', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: #060d1f; }
+        .reveal-hidden { opacity: 0; transform: translateY(28px); transition: all 0.75s cubic-bezier(0.2,0,0.2,1); }
+        .reveal-visible { opacity: 1; transform: translateY(0); }
+        .grid-bg { background-image: linear-gradient(rgba(245,158,11,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+        .bar-fill { animation: fillBar 1.8s cubic-bezier(0.4,0,0.2,1) forwards; }
+        @keyframes fillBar { from { width: 0%; } }
+        .counter-num { display: inline-block; }
+        .glow-amber { box-shadow: 0 0 30px rgba(245,158,11,0.25); }
+        .card-hover { transition: transform 0.3s ease, border-color 0.3s ease; }
+        .card-hover:hover { transform: translateY(-6px); border-color: rgba(245,158,11,0.4); }
+        .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+        @keyframes pulseDot { 0%,100% { opacity: 1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.3); } }
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        summary::-webkit-details-marker { display: none; }
+        /* Animated gradient border */
+        .amber-border-glow { border: 1px solid rgba(245,158,11,0.3); box-shadow: inset 0 0 40px rgba(245,158,11,0.04); }
+    </style>
+</head>
+<body class="text-gray-300 font-sans overflow-x-hidden">
+
+    <!-- Ambient background blobs -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-amber/5 rounded-full blur-[150px]"></div>
+        <div class="absolute top-[50%] right-[-10%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] left-[30%] w-[400px] h-[400px] bg-amber/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-4 bg-navy/80 backdrop-blur-xl border-b border-white/5" id="header">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-bold tracking-tight font-mono">Nex<span class="text-amber">AI</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="#home" class="text-amber font-medium text-sm">Home</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-white text-sm transition">Services</a></li>
+                    <li><a href="#insights" class="text-gray-400 hover:text-white text-sm transition">Insights</a></li>
+                    <li><a href="#portfolio" class="text-gray-400 hover:text-white text-sm transition">Portfolio</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-white text-sm transition">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm text-navy bg-amber hover:bg-amberLight transition-all">
+                    Get Started <i class="fas fa-arrow-right text-[10px]"></i>
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden absolute top-[100%] left-0 w-full h-[100vh] bg-navy/95 backdrop-blur-xl border-t border-white/5 flex flex-col items-center pt-16 gap-8 opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
+            <a href="#home" class="mobile-link text-white hover:text-amber transition text-2xl">Home</a>
+            <a href="#services" class="mobile-link text-white hover:text-amber transition text-2xl">Services</a>
+            <a href="#insights" class="mobile-link text-white hover:text-amber transition text-2xl">Insights</a>
+            <a href="#portfolio" class="mobile-link text-white hover:text-amber transition text-2xl">Portfolio</a>
+            <a href="contact.html" class="mobile-link text-amber text-2xl mt-4">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 grid-bg overflow-hidden" id="home">
+        <div class="w-full max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            <!-- Left -->
+            <div>
+                <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-8 border border-amber/20">
+                    <span class="pulse-dot w-2 h-2 rounded-full bg-amber inline-block"></span> Live Data Intelligence
+                </div>
+                <h1 class="text-white text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.08] mb-6 tracking-tight">
+                    Turn Raw Data Into <span class="text-amber">Decisive Action</span>
+                </h1>
+                <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-[500px]">
+                    End-to-end data pipelines, real-time analytics dashboards, and AI-powered insights that transform how your organization makes decisions.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-14">
+                    <a href="contact.html" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-navy bg-amber hover:bg-amberLight transition-all glow-amber">
+                        Request a Demo <i class="fas fa-play text-[10px]"></i>
+                    </a>
+                    <a href="#services" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white border border-white/10 hover:border-amber/40 transition-all">
+                        Explore Services <i class="fas fa-arrow-down text-[10px]"></i>
+                    </a>
+                </div>
+                <!-- Live metrics strip -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-navyCard border border-white/5 rounded-xl p-4">
+                        <div class="text-2xl font-bold text-white font-mono mb-1"><span class="counter-num" data-target="98">0</span>%</div>
+                        <div class="text-[11px] text-amber font-bold uppercase tracking-wider">Accuracy</div>
+                    </div>
+                    <div class="bg-navyCard border border-white/5 rounded-xl p-4">
+                        <div class="text-2xl font-bold text-white font-mono mb-1"><span class="counter-num" data-target="4">0</span>ms</div>
+                        <div class="text-[11px] text-amber font-bold uppercase tracking-wider">Latency</div>
+                    </div>
+                    <div class="bg-navyCard border border-white/5 rounded-xl p-4">
+                        <div class="text-2xl font-bold text-white font-mono mb-1"><span class="counter-num" data-target="150">0</span>+</div>
+                        <div class="text-[11px] text-amber font-bold uppercase tracking-wider">Clients</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: Dashboard Mockup -->
+            <div class="relative reveal-hidden">
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-navyCard p-1">
+                    <!-- Fake Dashboard UI -->
+                    <div class="bg-navy rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <div class="text-white font-bold text-sm mb-1">Analytics Overview</div>
+                                <div class="text-gray-500 text-xs font-mono">Live · Updated 2s ago</div>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                            </div>
+                        </div>
+                        <!-- Bar chart mock -->
+                        <div class="flex items-end gap-2 h-32 mb-6">
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:60%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber/40 rounded-t-md" style="--target-h:60%"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:80%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber/60 rounded-t-md" style="animation-delay:0.1s"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:50%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber/40 rounded-t-md" style="animation-delay:0.2s"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:90%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber rounded-t-md" style="animation-delay:0.3s"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:70%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber/50 rounded-t-md" style="animation-delay:0.4s"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:85%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber/70 rounded-t-md" style="animation-delay:0.5s"></div></div>
+                            <div class="flex-1 bg-amber/20 rounded-t-md relative overflow-hidden" style="height:95%"><div class="bar-fill absolute bottom-0 left-0 w-full bg-amber rounded-t-md" style="animation-delay:0.6s"></div></div>
+                        </div>
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-navyLight rounded-xl p-4 border border-white/5">
+                                <div class="text-xs text-gray-500 font-mono mb-2">REVENUE GROWTH</div>
+                                <div class="text-white font-bold text-xl font-mono">+34.2%</div>
+                                <div class="text-green-400 text-xs mt-1">↑ 8.1% vs last month</div>
+                            </div>
+                            <div class="bg-navyLight rounded-xl p-4 border border-white/5">
+                                <div class="text-xs text-gray-500 font-mono mb-2">CHURN RATE</div>
+                                <div class="text-white font-bold text-xl font-mono">1.8%</div>
+                                <div class="text-amber text-xs mt-1">↓ 0.4% optimized</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating badge -->
+                <div class="absolute -bottom-4 -left-4 bg-amber text-navy text-xs font-black px-4 py-2 rounded-xl shadow-xl">
+                    <i class="fas fa-bolt mr-1"></i> Real-Time Processing
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Logos -->
+    <div class="py-10 border-y border-white/5 bg-navyCard/50 relative z-10">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex justify-around flex-wrap gap-8 items-center">
+                <span class="text-xl font-bold text-white/20 uppercase tracking-widest hover:text-white/50 transition font-mono">Snowflake</span>
+                <span class="text-xl font-bold text-white/20 uppercase tracking-widest hover:text-white/50 transition font-mono">Databricks</span>
+                <span class="text-xl font-bold text-white/20 uppercase tracking-widest hover:text-white/50 transition font-mono">dbt Labs</span>
+                <span class="text-xl font-bold text-white/20 uppercase tracking-widest hover:text-white/50 transition font-mono">Confluent</span>
+                <span class="text-xl font-bold text-white/20 uppercase tracking-widest hover:text-white/50 transition font-mono">Tableau</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section class="py-20 relative z-10" id="services">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="text-center mb-16 reveal-hidden">
+                <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5 border border-amber/20">Our Capabilities</div>
+                <h2 class="text-white text-4xl lg:text-5xl font-bold leading-tight mb-4">Everything Your Data Stack <br>Needs to <span class="text-amber">Perform</span></h2>
+                <p class="text-gray-500 max-w-[540px] mx-auto">End-to-end data engineering and analytics services built for scale, speed, and clarity.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-database text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">Data Engineering</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Build robust, scalable data pipelines that ingest, transform, and deliver clean data at any volume.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <!-- Service 2 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">BI & Dashboards</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Interactive, real-time dashboards that make complex data instantly understandable across your organization.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <!-- Service 3 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-brain text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">Predictive AI</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Machine learning models that forecast trends, detect anomalies, and surface actionable signals automatically.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <!-- Service 4 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-cloud text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">Cloud Data Lakes</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Architect cost-efficient, query-optimized data lakes on AWS, GCP, or Azure with enterprise governance built in.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <!-- Service 5 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-stream text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">Streaming Analytics</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Process millions of events per second with Kafka and Flink streaming architectures for zero-latency insight.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+                <!-- Service 6 -->
+                <div class="card-hover amber-border-glow rounded-2xl p-8 bg-navyCard reveal-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber/10 border border-amber/20 flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-amber text-xl"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-bold mb-3">Data Governance</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">Catalog, classify, and control your data assets with enterprise-grade lineage tracking and compliance tools.</p>
+                    <a href="#" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Learn More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us / Stats -->
+    <section class="py-20 bg-navyCard border-y border-white/5 relative z-10" id="insights">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- Metrics Panel Left -->
+                <div class="reveal-hidden">
+                    <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-amber/20">Why NexAI</div>
+                    <h2 class="text-white text-4xl font-bold leading-tight mb-6">Built for Engineers, <br>Trusted by <span class="text-amber">Executives</span></h2>
+                    <p class="text-gray-500 mb-10 leading-relaxed">We combine deep platform engineering with cross-industry analytics expertise to deliver outcomes — not just reports.</p>
+                    <!-- Progress bars -->
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Pipeline Reliability</span><span class="text-amber font-mono font-bold">99.9%</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full bg-amber rounded-full" style="width:99.9%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Model Accuracy</span><span class="text-amber font-mono font-bold">97.4%</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full bg-amber rounded-full" style="width:97.4%;animation-delay:0.15s"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Cost Reduction</span><span class="text-amber font-mono font-bold">42%</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full bg-amber rounded-full" style="width:42%;animation-delay:0.3s"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Client Satisfaction</span><span class="text-amber font-mono font-bold">98%</span></div>
+                            <div class="h-2 bg-white/5 rounded-full overflow-hidden"><div class="bar-fill h-full bg-amber rounded-full" style="width:98%;animation-delay:0.45s"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right: Stats Grid -->
+                <div class="grid grid-cols-2 gap-6 reveal-hidden">
+                    <div class="amber-border-glow bg-navy rounded-2xl p-8 text-center">
+                        <div class="text-4xl font-bold text-white font-mono mb-2"><span class="counter-num" data-target="150">0</span>+</div>
+                        <div class="text-amber text-xs font-bold uppercase tracking-widest">Enterprise Clients</div>
+                    </div>
+                    <div class="bg-amber rounded-2xl p-8 text-center">
+                        <div class="text-4xl font-bold text-navy font-mono mb-2"><span class="counter-num" data-target="8">0</span>B+</div>
+                        <div class="text-navy/70 text-xs font-bold uppercase tracking-widest">Rows Processed Daily</div>
+                    </div>
+                    <div class="bg-amber rounded-2xl p-8 text-center">
+                        <div class="text-4xl font-bold text-navy font-mono mb-2"><span class="counter-num" data-target="40">0</span>%</div>
+                        <div class="text-navy/70 text-xs font-bold uppercase tracking-widest">Avg Cost Savings</div>
+                    </div>
+                    <div class="amber-border-glow bg-navy rounded-2xl p-8 text-center">
+                        <div class="text-4xl font-bold text-white font-mono mb-2"><span class="counter-num" data-target="10">0</span>+</div>
+                        <div class="text-amber text-xs font-bold uppercase tracking-widest">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / Case Studies -->
+    <section class="py-20 relative z-10" id="portfolio">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="text-center mb-16 reveal-hidden">
+                <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5 border border-amber/20">Case Studies</div>
+                <h2 class="text-white text-4xl lg:text-5xl font-bold mb-4">Data Projects That <span class="text-amber">Moved the Needle</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Finance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-amber text-xs font-bold uppercase tracking-widest mb-2 block">Finance · Streaming</span>
+                            <h3 class="text-white text-xl font-bold">Real-Time Fraud Detection Pipeline</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-amber group-hover:text-navy group-hover:border-amber transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Retail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-amber text-xs font-bold uppercase tracking-widest mb-2 block">Retail · Predictive AI</span>
+                            <h3 class="text-white text-xl font-bold">Demand Forecasting at Scale</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-amber group-hover:text-navy group-hover:border-amber transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" alt="Healthcare" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-amber text-xs font-bold uppercase tracking-widest mb-2 block">Healthcare · BI</span>
+                            <h3 class="text-white text-xl font-bold">Patient Outcomes Analytics Dashboard</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-amber group-hover:text-navy group-hover:border-amber transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Tech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-amber text-xs font-bold uppercase tracking-widest mb-2 block">SaaS · Data Lake</span>
+                            <h3 class="text-white text-xl font-bold">Multi-Cloud Data Lake Migration</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-amber group-hover:text-navy group-hover:border-amber transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-navyCard border-y border-white/5 relative z-10">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-12 border border-amber/20 reveal-hidden">Client Stories</div>
+            <div class="relative max-w-[800px] mx-auto overflow-hidden">
+                <div id="testimonial-track" class="flex transition-transform duration-700 ease-[cubic-bezier(0.2,0,0.2,1)] w-full">
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6">
+                            <div class="absolute -inset-2 bg-amber/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Michael" class="relative w-20 h-20 rounded-full border-2 border-amber object-cover">
+                        </div>
+                        <h4 class="text-white text-xl font-bold mb-1">Michael Chen</h4>
+                        <p class="text-amber text-xs font-bold uppercase tracking-widest mb-6">CTO, DataCorp Systems</p>
+                        <p class="text-white text-xl sm:text-2xl font-medium leading-relaxed italic max-w-[660px]">
+                            "NexAI reduced our data processing latency from 12 hours to under 4 minutes. The pipeline they built handles 2 billion events daily without a hiccup."
+                        </p>
+                    </div>
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6">
+                            <div class="absolute -inset-2 bg-amber/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Sarah" class="relative w-20 h-20 rounded-full border-2 border-amber object-cover">
+                        </div>
+                        <h4 class="text-white text-xl font-bold mb-1">Sarah Jenkins</h4>
+                        <p class="text-amber text-xs font-bold uppercase tracking-widest mb-6">Head of Data, FinTech Fusion</p>
+                        <p class="text-white text-xl sm:text-2xl font-medium leading-relaxed italic max-w-[660px]">
+                            "The predictive models NexAI deployed cut our customer churn by 23% in the first quarter alone. Absolutely game-changing intelligence."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-10" id="testimonial-dots">
+                <button class="testi-dot w-6 h-2 rounded-full bg-amber transition-all duration-300"></button>
+                <button class="testi-dot w-2 h-2 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="py-20 relative z-10" id="blog">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 reveal-hidden">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4 border border-amber/20">Data Insights</div>
+                    <h2 class="text-white text-4xl font-bold">Latest From the Lab</h2>
+                </div>
+                <a href="blog-single.html" class="mt-4 md:mt-0 text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">View All Posts <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-amber text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i> Mar 15, 2026</span>
+                        <h3 class="text-white font-bold text-lg mb-4 leading-tight">The Modern Data Stack in 2026: What's Actually Changed</h3>
+                        <a href="blog-single.html" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-amber text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i> Mar 08, 2026</span>
+                        <h3 class="text-white font-bold text-lg mb-4 leading-tight">Why Vector Databases Are the New Backbone of AI Apps</h3>
+                        <a href="blog-single.html" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+                <div class="group card-hover amber-border-glow rounded-2xl overflow-hidden bg-navyCard reveal-hidden">
+                    <div class="h-44 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-amber text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i> Feb 28, 2026</span>
+                        <h3 class="text-white font-bold text-lg mb-4 leading-tight">Streaming vs. Batch: Choosing the Right Architecture</h3>
+                        <a href="blog-single.html" class="text-amber text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-navyCard border-y border-white/5 relative z-10" id="faq">
+        <div class="w-full max-w-[800px] mx-auto px-6">
+            <div class="text-center mb-14 reveal-hidden">
+                <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5 border border-amber/20">FAQ</div>
+                <h2 class="text-white text-4xl font-bold">Common Questions</h2>
+            </div>
+            <div class="flex flex-col gap-4 reveal-hidden">
+                <div class="faq-item border border-white/5 rounded-xl overflow-hidden bg-navy">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-sm hover:text-amber transition-colors text-left">
+                        What data stack technologies do you specialize in?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-amber"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-500 px-6 pb-6 pt-2 border-t border-white/5 text-sm leading-relaxed">
+                            We specialize in Snowflake, Databricks, dbt, Apache Spark, Kafka, Flink, Airflow, BigQuery, Redshift, and all major cloud providers. We select the right tools for your specific scale and budget.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item border border-white/5 rounded-xl overflow-hidden bg-navy">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-sm hover:text-amber transition-colors text-left">
+                        How long does a typical data engineering project take?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-amber"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-500 px-6 pb-6 pt-2 border-t border-white/5 text-sm leading-relaxed">
+                            Most pipeline and dashboard projects are delivered in 6–10 weeks. Complex migrations or ML platforms may take 3–6 months. We always start with a scoped discovery sprint.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item border border-white/5 rounded-xl overflow-hidden bg-navy">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-sm hover:text-amber transition-colors text-left">
+                        Do you offer ongoing managed data services?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-amber"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-500 px-6 pb-6 pt-2 border-t border-white/5 text-sm leading-relaxed">
+                            Yes — we offer retainer-based managed services including pipeline monitoring, model retraining, dashboard updates, and on-call data engineering support.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="py-20 relative z-10" id="contact">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-white/10">
+                <!-- Left Info Panel -->
+                <div class="w-full lg:w-2/5 bg-navyLight p-12 lg:p-16 flex flex-col justify-center relative">
+                    <div class="inline-flex items-center gap-2 bg-amber/10 text-amber px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-amber/20 w-max">Get In Touch</div>
+                    <h2 class="text-white text-3xl lg:text-4xl font-bold leading-tight mb-4">Ready to Activate Your Data?</h2>
+                    <p class="text-gray-500 font-medium leading-relaxed mb-10">Tell us about your data challenge. We'll respond within 24 hours with a tailored approach.</p>
+                    <div class="flex items-start gap-4 mb-7">
+                        <i class="fas fa-envelope text-xl mt-1 text-amber"></i>
+                        <div>
+                            <h5 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-1">Email Address</h5>
+                            <span class="font-bold text-white">data@nexai.io</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-7">
+                        <i class="fas fa-phone-alt text-xl mt-1 text-amber"></i>
+                        <div>
+                            <h5 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-1">Phone Number</h5>
+                            <span class="font-bold text-white">+1 (800) 555-DATA</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-10">
+                        <i class="fas fa-map-marker-alt text-xl mt-1 text-amber"></i>
+                        <div>
+                            <h5 class="font-black text-xs uppercase tracking-widest text-gray-500 mb-1">Location</h5>
+                            <span class="font-bold text-white">123 Data Drive, SF 94105</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-11 h-11 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-amber hover:text-navy hover:border-amber transition"><i class="fab fa-twitter text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-amber hover:text-navy hover:border-amber transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-amber hover:text-navy hover:border-amber transition"><i class="fab fa-github text-sm"></i></a>
+                    </div>
+                </div>
+                <!-- Right Form -->
+                <div class="w-full lg:w-3/5 bg-navyCard p-12 lg:p-16">
+                    <form id="contact-form" class="flex flex-col gap-7" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">First Name</label>
+                                <input type="text" id="fname" name="fname" required placeholder="John"
+                                    class="bg-navy border border-white/10 p-4 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-amber transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">First name is required</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">Last Name</label>
+                                <input type="text" id="lname" name="lname" required placeholder="Doe"
+                                    class="bg-navy border border-white/10 p-4 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-amber transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Last name is required</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="john@company.com"
+                                class="bg-navy border border-white/10 p-4 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-amber transition text-sm">
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please enter a valid email address</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">Phone Number</label>
+                            <div class="flex gap-3">
+                                <select id="country-code" class="bg-navy border border-white/10 p-4 rounded-xl text-white focus:outline-none focus:border-amber transition w-28 appearance-none cursor-pointer text-sm">
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" required placeholder="555 000-0000"
+                                    class="bg-navy border border-white/10 p-4 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-amber transition flex-1 text-sm">
+                            </div>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please enter a valid phone number</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">Subject Inquiry</label>
+                            <select id="subject" name="subject" required
+                                class="bg-navy border border-white/10 p-4 rounded-xl text-white focus:outline-none focus:border-amber transition appearance-none cursor-pointer text-sm">
+                                <option value="">Select Domain</option>
+                                <option value="engineering">Data Engineering</option>
+                                <option value="analytics">Business Intelligence</option>
+                                <option value="ai">Predictive AI / ML</option>
+                                <option value="cloud">Cloud Data Lakes</option>
+                                <option value="governance">Data Governance</option>
+                            </select>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please select an inquiry domain</span>
+                        </div>
+                        <div class="flex flex-col gap-2 mb-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-gray-400">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Describe your data challenge..."
+                                class="bg-navy border border-white/10 p-4 rounded-xl text-white placeholder-gray-600 focus:outline-none focus:border-amber transition resize-none text-sm"></textarea>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Message cannot be empty</span>
+                        </div>
+                        <div id="form-status" class="hidden"></div>
+                        <button type="submit" class="w-full bg-amber hover:bg-amberLight text-navy font-black py-5 rounded-xl transition glow-amber uppercase tracking-widest text-xs">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10">
+        <div class="bg-navyCard border-t border-white/5 pt-20 pb-12">
+            <div class="w-full max-w-[1320px] mx-auto px-6">
+                <!-- 4 Column Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 reveal-hidden">
+
+                    <!-- Branding Col -->
+                    <div class="lg:col-span-4">
+                        <a href="index.html" class="text-white text-2xl font-bold font-mono tracking-tight mb-6 inline-block">Nex<span class="text-amber">AI</span></a>
+                        <p class="text-gray-500 font-medium text-sm pr-10 leading-relaxed mb-8">Transforming raw data into decisive intelligence through modern engineering and AI-powered analytics.</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-gray-500 hover:bg-amber hover:text-navy hover:border-amber transition text-sm"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-gray-500 hover:bg-amber hover:text-navy hover:border-amber transition text-sm"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-gray-500 hover:bg-amber hover:text-navy hover:border-amber transition text-sm"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Links Col 1 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Company</h4>
+                        <ul class="flex flex-col gap-4 text-gray-500 font-medium text-sm">
+                            <li><a href="about.html" class="hover:text-amber transition">About Us</a></li>
+                            <li><a href="#services" class="hover:text-amber transition">Our Services</a></li>
+                            <li><a href="#portfolio" class="hover:text-amber transition">Case Studies</a></li>
+                            <li><a href="#blog" class="hover:text-amber transition">Data Lab</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Col 2 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Support</h4>
+                        <ul class="flex flex-col gap-4 text-gray-500 font-medium text-sm">
+                            <li><a href="contact.html" class="hover:text-amber transition">Help Center</a></li>
+                            <li><a href="#faq" class="hover:text-amber transition">FAQ's</a></li>
+                            <li><a href="contact.html" class="hover:text-amber transition">Compliance</a></li>
+                            <li><a href="#" class="hover:text-amber transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Subscribe Col -->
+                    <div class="lg:col-span-4 lg:pl-6">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Subscribe</h4>
+                        <p class="mb-5 text-gray-500 font-medium text-sm">Get the latest data engineering insights and platform updates.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address"
+                                class="bg-navy border border-white/10 border-r-0 py-4 px-5 outline-none rounded-l-xl focus:border-amber w-full text-white placeholder-gray-600 transition text-sm">
+                            <button class="bg-amber hover:bg-amberLight text-navy px-6 rounded-r-xl transition font-bold">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="border-t border-white/5 pt-10 text-center text-[10px] font-black uppercase tracking-widest text-gray-600">
+                    <p>&copy; 2026 NexAI Data Intelligence. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+        btn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            menu.classList.toggle('opacity-0', !menuOpen);
+            menu.classList.toggle('-translate-y-4', !menuOpen);
+            menu.classList.toggle('pointer-events-none', !menuOpen);
+            btn.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        menu.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            menuOpen = false;
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            btn.innerHTML = '<i class="fas fa-bars"></i>';
+        }));
+
+        // Lenis smooth scroll
+        const lenis = new Lenis({ lerp: 0.08, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Reveal on scroll
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-hidden').forEach(el => revealObserver.observe(el));
+
+        // Counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.dataset.target;
+                    let count = 0;
+                    const step = Math.ceil(target / 60);
+                    const interval = setInterval(() => {
+                        count = Math.min(count + step, target);
+                        el.textContent = count;
+                        if (count >= target) clearInterval(interval);
+                    }, 20);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+        // Testimonial slider
+        let slide = 0;
+        const track = document.getElementById('testimonial-track');
+        const dots = document.querySelectorAll('.testi-dot');
+        function goToSlide(i) {
+            slide = i;
+            track.style.transform = `translateX(-${slide * 100}%)`;
+            dots.forEach((d, idx) => {
+                d.classList.toggle('w-6', idx === slide);
+                d.classList.toggle('bg-amber', idx === slide);
+                d.classList.toggle('w-2', idx !== slide);
+                d.classList.toggle('bg-white/20', idx !== slide);
+            });
+        }
+        dots.forEach((d, i) => d.addEventListener('click', () => goToSlide(i)));
+        setInterval(() => goToSlide((slide + 1) % dots.length), 5000);
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.faq-icon');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+                document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Contact form validation
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
+                const status = document.getElementById('form-status');
+
+                inputs.forEach(input => {
+                    const errorMsg = input.closest('.flex-col').querySelector('.error-msg');
+                    let isInputValid = true;
+
+                    if (!input.value.trim()) {
+                        isInputValid = false;
+                    } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+                        isInputValid = false;
+                    } else if (input.id === 'phone' && !/^[0-9\s\-]{7,15}$/.test(input.value)) {
+                        isInputValid = false;
+                    }
+
+                    if (!isInputValid) {
+                        input.classList.add('border-red-500');
+                        input.classList.remove('border-white/10');
+                        if (errorMsg) errorMsg.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('border-red-500');
+                        input.classList.add('border-white/10');
+                        if (errorMsg) errorMsg.classList.add('hidden');
+                    }
+                });
+
+                if (isValid) {
+                    status.classList.remove('hidden');
+                    status.innerHTML = '<p class="text-green-400 text-xs font-black uppercase tracking-widest p-4 rounded-xl bg-green-400/10">✓ Message sent! We\'ll respond within 24 hours.</p>';
+                    contactForm.reset();
+                    setTimeout(() => status.classList.add('hidden'), 5000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

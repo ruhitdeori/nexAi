@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - INDEX</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#0b0d10',
+                        bgCard: '#15181e',
+                        bgCardHover: '#1c2028',
+                        accentTeal: '#00e5a3',
+                        accentTealHover: '#00c78c',
+                        borderColor: '#232830'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(0, 229, 163, 0.1), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-card>* {
+            position: relative;
+            z-index: 10;
+        }
+
+        .typewriter-cursor {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Section Reveal Animations */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Scroll Fix for Lenis */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-bgMain text-gray-400 font-sans leading-relaxed overflow-x-hidden">
+
+    <!-- Parallax Background Shapes -->
+    <div class="parallax-shape fixed top-[15%] left-[-5%] w-[400px] h-[400px] bg-accentTeal/5 rounded-full blur-[120px] pointer-events-none z-[-1]"
+        data-speed="0.05"></div>
+    <div class="parallax-shape fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-accentTeal/10 rounded-full blur-[150px] pointer-events-none z-[-1]"
+        data-speed="0.1"></div>
+    <div class="parallax-shape fixed bottom-[10%] left-[10%] w-[300px] h-[300px] bg-accentTeal/5 rounded-full blur-[100px] pointer-events-none z-[-1]"
+        data-speed="0.08"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 py-4 lg:py-4 bg-bgCard/95 backdrop-blur-md border-b border-borderColor shadow-md transition-all duration-300"
+        id="header">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight">NexAI<span
+                    class="text-accentTeal">.</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8 nav-links">
+                    <li><a href="#home"
+                            class="nav-link text-accentTeal font-medium transition hover:text-accentTeal active-link"
+                            data-section="home">Home</a></li>
+                    <li><a href="#about" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="about">About
+                            Us</a></li>
+                    <li><a href="#services" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="services">Services</a></li>
+                    <li><a href="#portfolio" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="portfolio">Portfolio</a></li>
+                    <li><a href="#blog" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="blog">Blog</a></li>
+                    <li><a href="#contact" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html"
+                    class="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300">Get
+                    a Quote</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl transition-transform duration-300"><i
+                        class="fas fa-bars"></i></button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu"
+            class="lg:hidden absolute top-[100%] left-0 w-full h-[100vh] bg-bgCard/95 border-t border-borderColor backdrop-blur-xl flex flex-col items-center pt-16 gap-8 font-semibold opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 shadow-2xl overflow-y-auto pb-40">
+            <a href="index.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Home</a>
+            <a href="about.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">About Us</a>
+            <a href="#services"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Services</a>
+            <a href="#portfolio"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Portfolio</a>
+            <a href="blog-single.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Blog</a>
+            <a href="contact.html"
+                class="mobile-link text-accentTeal hover:text-white transition text-2xl tracking-wide mt-4">Contact
+                Us</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 lg:pt-48 lg:pb-32 text-center relative" id="home">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-6 border border-accentTeal/20">
+                <i class="fas fa-bolt"></i> Welcome to NexAI
+            </div>
+            <h1
+                class="text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold max-w-[800px] mx-auto mb-6 leading-tight min-h-[140px] sm:min-h-[120px] lg:min-h-[150px]">
+                Elevate Your Brand Through <span id="typewriter" class="text-accentTeal"></span><span
+                    class="text-accentTeal typewriter-cursor border-r-4 border-accentTeal"></span></h1>
+            <p class="text-lg max-w-[600px] mx-auto mb-10 text-gray-400">We build digital solutions that elevate your
+                brand and empower your business. Let's make it happen with our award-winning team.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+                <a href="contact.html"
+                    class="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto">Get
+                    Started</a>
+                <a href="about.html"
+                    class="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-white font-semibold hover:text-accentTeal transition-all duration-300 w-full sm:w-auto">Learn
+                    More <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="relative max-w-[900px] mx-auto">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                    alt="Workspace"
+                    class="w-full rounded-2xl border border-borderColor shadow-[0_20px_50px_rgba(0,0,0,0.5)] hero-parallax">
+
+                <div
+                    class="absolute -bottom-10 lg:-bottom-12 left-1/2 -translate-x-1/2 flex flex-col sm:flex-row gap-8 lg:gap-12 bg-bgCard px-8 py-6 lg:px-12 lg:py-8 rounded-2xl border border-borderColor shadow-2xl w-[90%] sm:w-max justify-around">
+                    <div class="flex gap-8 border-t border-borderColor pt-8">
+                        <div>
+                            <h4 class="text-white text-3xl font-extrabold mb-1"><span class="counter"
+                                    data-target="150">0</span>+</h4>
+                            <span class="text-accentTeal text-sm font-semibold uppercase tracking-wider">Projects
+                                Delivered</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white text-3xl font-extrabold mb-1"><span class="counter"
+                                    data-target="99">0</span>%</h4>
+                            <span class="text-accentTeal text-sm font-semibold uppercase tracking-wider">Client
+                                Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24" id="about">
+        <div class="w-full max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mt-12">
+            <!-- Left Grid Collage -->
+            <div class="grid grid-cols-2 grid-rows-2 gap-4 relative h-[500px]">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80"
+                    alt="Team"
+                    class="col-start-1 col-end-2 row-start-1 row-end-3 rounded-2xl w-full h-full object-cover">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                    alt="Meeting"
+                    class="col-start-2 col-end-3 row-start-1 row-end-2 rounded-2xl w-full h-full object-cover">
+                <div
+                    class="col-start-2 col-end-3 row-start-2 row-end-3 bg-accentTeal rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-4xl lg:text-5xl font-extrabold text-black mb-2"><span class="counter"
+                            data-target="10">0</span>+</h3>
+                    <p class="font-bold text-black leading-tight text-lg">Years of<br>Experience</p>
+                </div>
+            </div>
+
+            <!-- Right Text Content -->
+            <div>
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                    About Us</div>
+                <h2 class="text-4xl text-white font-bold mb-6 leading-tight">Building Tomorrow's Digital Landscape Today
+                </h2>
+                <p class="mb-8 text-lg">We believe in the power of technology to transform businesses. Our expert team
+                    combines strategic thinking with cutting-edge execution to deliver software that truly moves the
+                    needle.</p>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center gap-3 text-white font-medium">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                class="fas fa-check"></i></span> We provide the best creative services.
+                    </li>
+                    <li class="flex items-center gap-3 text-white font-medium">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                class="fas fa-check"></i></span> Trusted by worldwide clients.
+                    </li>
+                    <li class="flex items-center gap-3 text-white font-medium">
+                        <span
+                            class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                class="fas fa-check"></i></span> Award-winning expert team members.
+                    </li>
+                </ul>
+                <a href="#services"
+                    class="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300">Read
+                    More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logos Banner -->
+    <div class="py-12 bg-bgCard border-y border-borderColor">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex justify-around flex-wrap gap-8 items-center">
+            <h2
+                class="text-2xl font-bold text-white uppercase tracking-wider opacity-50 grayscale transition hover:grayscale-0 hover:opacity-100">
+                Spotify</h2>
+            <h2
+                class="text-2xl font-bold text-white uppercase tracking-wider opacity-50 grayscale transition hover:grayscale-0 hover:opacity-100">
+                Slack</h2>
+            <h2
+                class="text-2xl font-bold text-white uppercase tracking-wider opacity-50 grayscale transition hover:grayscale-0 hover:opacity-100">
+                Dropbox</h2>
+            <h2
+                class="text-2xl font-bold text-white uppercase tracking-wider opacity-50 grayscale transition hover:grayscale-0 hover:opacity-100">
+                Netflix</h2>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section class="py-24" id="services">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                Services</div>
+            <h2 class="text-4xl text-white font-bold mb-16 leading-tight">We provide the best digital services</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-20">
+                <!-- SVG Service 1 -->
+                <div
+                    class="spotlight-card bg-bgCard border border-borderColor p-8 rounded-xl hover:-translate-y-1 hover:border-accentTeal transition-all duration-300 flex items-start gap-6 group">
+                    <div
+                        class="bg-accentTeal/10 text-accentTeal w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                        <i class="fas fa-laptop-code text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-xl font-bold mb-3">Web Development</h3>
+                        <p class="mb-4 text-gray-400 font-medium">Custom websites optimized for speed, scalability, and
+                            seamless user experiences
+                            on any device.</p>
+                        <a href="#"
+                            class="text-accentTeal font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- SVG Service 2 -->
+                <div
+                    class="spotlight-card bg-bgCard border border-borderColor p-8 rounded-xl hover:-translate-y-1 hover:border-accentTeal transition-all duration-300 flex items-start gap-6 group">
+                    <div
+                        class="bg-accentTeal/10 text-accentTeal w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                        <i class="fas fa-mobile-alt text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-xl font-bold mb-3">App Development</h3>
+                        <p class="mb-4 text-gray-400 font-medium">Native and cross-platform mobile applications that
+                            users love and engage with
+                            daily.</p>
+                        <a href="#"
+                            class="text-accentTeal font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- SVG Service 3 -->
+                <div
+                    class="spotlight-card bg-bgCard border border-borderColor p-8 rounded-xl hover:-translate-y-1 hover:border-accentTeal transition-all duration-300 flex items-start gap-6 group">
+                    <div
+                        class="bg-accentTeal/10 text-accentTeal w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                        <i class="fas fa-paint-brush text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-xl font-bold mb-3">UI/UX Design</h3>
+                        <p class="mb-4 text-gray-400 font-medium">Data-driven interfaces focusing on psychological
+                            design principles to boost
+                            conversions.</p>
+                        <a href="#"
+                            class="text-accentTeal font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- SVG Service 4 -->
+                <div
+                    class="spotlight-card bg-bgCard border border-borderColor p-8 rounded-xl hover:-translate-y-1 hover:border-accentTeal transition-all duration-300 flex items-start gap-6 group">
+                    <div
+                        class="bg-accentTeal/10 text-accentTeal w-14 h-14 rounded-full flex items-center justify-center shrink-0">
+                        <i class="fas fa-bullhorn text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white text-xl font-bold mb-3">Digital Marketing</h3>
+                        <p class="mb-4 text-gray-400 font-medium">Targeted campaigns spanning SEO, SEM, and social
+                            channels to multiply your ROI.
+                        </p>
+                        <a href="#"
+                            class="text-accentTeal font-semibold text-sm inline-flex items-center gap-1 group-hover:gap-2 transition-all">Read
+                            More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teal Banner embedded inside services block -->
+            <div
+                class="bg-accentTeal px-8 py-10 lg:px-16 lg:py-12 rounded-2xl flex flex-col md:flex-row justify-between items-center text-left gap-6">
+                <div>
+                    <h2 class="text-black text-3xl font-bold mb-2">Looking for a reliable agency partner?</h2>
+                    <p class="text-black/70 font-medium">We're ready to build your next big thing.</p>
+                </div>
+                <a href="contact.html"
+                    class="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-white bg-bgMain hover:bg-black hover:text-accentTeal transition-all duration-300 shrink-0">Contact
+                    Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="py-24 bg-bgCard border-y border-borderColor" id="portfolio">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                Portfolio</div>
+            <h2 class="text-4xl text-white font-bold mb-10 leading-tight">We have done many awesome projects</h2>
+
+            <!-- Filters -->
+            <div id="portfolio-filters" class="flex justify-center gap-4 sm:gap-8 mb-12 flex-wrap">
+                <button data-filter="all"
+                    class="filter-btn text-accentTeal font-semibold border-b-2 border-accentTeal pb-1 transition">All</button>
+                <button data-filter="web"
+                    class="filter-btn text-white font-medium border-b-2 border-transparent hover:text-accentTeal pb-1 transition">Web
+                    Design</button>
+                <button data-filter="branding"
+                    class="filter-btn text-white font-medium border-b-2 border-transparent hover:text-accentTeal pb-1 transition">Branding</button>
+                <button data-filter="app"
+                    class="filter-btn text-white font-medium border-b-2 border-transparent hover:text-accentTeal pb-1 transition">App
+                    UI</button>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <!-- Portfolio Card 1 -->
+                <div data-category="web"
+                    class="portfolio-item bg-bgCard border border-borderColor rounded-2xl overflow-hidden hover:border-accentTeal hover:-translate-y-1 transition-all duration-500 transform opacity-100 scale-100 group">
+                    <div class="h-[300px] overflow-hidden border-b border-borderColor">
+                        <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&q=80"
+                            alt="Mockup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex justify-between items-center bg-bgMain">
+                        <div>
+                            <span class="text-accentTeal text-sm font-semibold tracking-wide mb-2 block">UI/UX,
+                                Website</span>
+                            <h3 class="text-white text-xl font-bold">E-Commerce Dashboard Redesign</h3>
+                        </div>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full border border-borderColor flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all"><i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Portfolio Card 2 -->
+                <div data-category="branding"
+                    class="portfolio-item bg-bgCard border border-borderColor rounded-2xl overflow-hidden hover:border-accentTeal hover:-translate-y-1 transition-all duration-500 transform opacity-100 scale-100 group">
+                    <div class="h-[300px] overflow-hidden border-b border-borderColor">
+                        <img src="https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&w=800&q=80"
+                            alt="Mockup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex justify-between items-center bg-bgMain">
+                        <div>
+                            <span class="text-accentTeal text-sm font-semibold tracking-wide mb-2 block">Branding,
+                                Marketing</span>
+                            <h3 class="text-white text-xl font-bold">Finance Mobile App Launch</h3>
+                        </div>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full border border-borderColor flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all"><i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Portfolio Card 3 -->
+                <div data-category="app"
+                    class="portfolio-item bg-bgCard border border-borderColor rounded-2xl overflow-hidden hover:border-accentTeal hover:-translate-y-1 transition-all duration-500 transform opacity-100 scale-100 group">
+                    <div class="h-[300px] overflow-hidden border-b border-borderColor">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80"
+                            alt="Mockup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex justify-between items-center bg-bgMain">
+                        <div>
+                            <span class="text-accentTeal text-sm font-semibold tracking-wide mb-2 block">Mobile App,
+                                iOS</span>
+                            <h3 class="text-white text-xl font-bold">Fitness Tracking Ecosystem</h3>
+                        </div>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full border border-borderColor flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all"><i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Portfolio Card 4 -->
+                <div data-category="web"
+                    class="portfolio-item bg-bgCard border border-borderColor rounded-2xl overflow-hidden hover:border-accentTeal hover:-translate-y-1 transition-all duration-500 transform opacity-100 scale-100 group">
+                    <div class="h-[300px] overflow-hidden border-b border-borderColor">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                            alt="Mockup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex justify-between items-center bg-bgMain">
+                        <div>
+                            <span class="text-accentTeal text-sm font-semibold tracking-wide mb-2 block">Web Platform,
+                                SaaS</span>
+                            <h3 class="text-white text-xl font-bold">Data Analytics Dashboard</h3>
+                        </div>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full border border-borderColor flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all"><i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="py-24" id="why-us">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content Left -->
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                        Why Us</div>
+                    <h2 class="text-4xl text-white font-bold mb-6 leading-tight">The Reason Why Businesses Choose Our
+                        Services</h2>
+                    <p class="mb-8 text-lg">We combine deep technical expertise with strategic business acumen. We don't
+                        just write code; we solve business problems and architect pathways to growth.</p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center gap-3 text-white font-medium">
+                            <span
+                                class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                    class="fas fa-check"></i></span> Agile Approach and iterative delivery.
+                        </li>
+                        <li class="flex items-center gap-3 text-white font-medium">
+                            <span
+                                class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                    class="fas fa-check"></i></span> Highly experienced senior developers.
+                        </li>
+                        <li class="flex items-center gap-3 text-white font-medium">
+                            <span
+                                class="flex items-center justify-center w-6 h-6 rounded-full bg-accentTeal/10 text-accentTeal text-xs"><i
+                                    class="fas fa-check"></i></span> Transparent communication at every stage.
+                        </li>
+                    </ul>
+                    <a href="about.html"
+                        class="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-white border border-borderColor hover:border-accentTeal hover:text-accentTeal transition-all duration-300">Discover
+                        More</a>
+                </div>
+
+                <!-- Graphic Right -->
+                <div class="w-full">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
+                        alt="Why Us" class="w-full rounded-2xl shadow-xl w-full">
+                </div>
+            </div>
+
+            <!-- Horizontal Highlights Cards (3 Cols) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
+                <!-- 1 -->
+                <div
+                    class="bg-bgCard border border-borderColor p-6 rounded-xl flex items-center gap-4 hover:border-accentTeal transition">
+                    <i class="fas fa-lightbulb text-accentTeal text-2xl"></i>
+                    <h4 class="text-white font-bold text-lg">Creative Strategy</h4>
+                </div>
+                <!-- 2 -->
+                <div
+                    class="bg-bgCard border border-accentTeal p-6 rounded-xl flex items-center gap-4 hover:bg-accentTeal/5 transition">
+                    <i class="fas fa-gem text-accentTeal text-2xl"></i>
+                    <h4 class="text-accentTeal font-bold text-lg">Premium Quality</h4>
+                </div>
+                <!-- 3 -->
+                <div
+                    class="bg-bgCard border border-borderColor p-6 rounded-xl flex items-center gap-4 hover:border-accentTeal transition">
+                    <i class="fas fa-headset text-accentTeal text-2xl"></i>
+                    <h4 class="text-white font-bold text-lg">Dedicated Support</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 bg-bgCard border-y border-borderColor">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-10 border border-accentTeal/20">
+                Testimonials</div>
+
+            <div class="relative max-w-[800px] mx-auto overflow-hidden">
+                <div id="testimonial-track" class="flex transition-transform duration-500 ease-out w-full">
+                    <!-- Slide 1 -->
+                    <div class="w-full shrink-0 flex flex-col items-center justify-center px-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+                            alt="Sarah"
+                            class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-accentTeal">
+                        <h4 class="text-white text-xl font-bold">Sarah Jenkins</h4>
+                        <p class="text-accentTeal text-sm font-bold tracking-wide">CEO, TechFlow</p>
+                        <div class="flex justify-center gap-1 text-yellow-400 my-4 text-xl">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white text-xl sm:text-2xl italic font-medium leading-relaxed">"NexAI transformed
+                            our legacy systems into a sleek, performant application. Their attention to detail and
+                            proactive communication made them the perfect partner."</p>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="w-full shrink-0 flex flex-col items-center justify-center px-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                            alt="Michael"
+                            class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-accentTeal">
+                        <h4 class="text-white text-xl font-bold">Michael Chen</h4>
+                        <p class="text-accentTeal text-sm font-bold tracking-wide">CTO, DataCorp</p>
+                        <div class="flex justify-center gap-1 text-yellow-400 my-4 text-xl">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white text-xl sm:text-2xl italic font-medium leading-relaxed">"The engineering
+                            fidelity delivered by the NexAI team exceeded all our expectations. They deployed a
+                            microservices infrastructure that allowed us to scale effortlessly."</p>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="w-full shrink-0 flex flex-col items-center justify-center px-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                            alt="Emily"
+                            class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-accentTeal">
+                        <h4 class="text-white text-xl font-bold">Emily Roberts</h4>
+                        <p class="text-accentTeal text-sm font-bold tracking-wide">Founder, Bloom Agency</p>
+                        <div class="flex justify-center gap-1 text-yellow-400 my-4 text-xl">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white text-xl sm:text-2xl italic font-medium leading-relaxed">"A truly visionary
+                            approach to design and development. The team understood our brand ethos perfectly and
+                            translated it into a stunning digital experience."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots navigation -->
+            <div class="flex justify-center gap-2 mt-12" id="testimonial-dots">
+                <button class="testi-dot w-6 h-2 rounded-full bg-accentTeal transition-all duration-300"></button>
+                <button
+                    class="testi-dot w-2 h-2 rounded-full bg-borderColor hover:bg-white transition-all duration-300"></button>
+                <button
+                    class="testi-dot w-2 h-2 rounded-full bg-borderColor hover:bg-white transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Content -->
+    <section class="py-24">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                Our Team</div>
+            <h2 class="text-4xl text-white font-bold mb-16 leading-tight">Meet Our Expert Team Members</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Team 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative rounded-xl overflow-hidden border border-borderColor mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                            alt="David"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:grayscale">
+                        <!-- Social Overlay -->
+                        <div
+                            class="absolute inset-0 bg-accentTeal/60 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[50ms] shadow-lg"><i
+                                    class="fab fa-twitter"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[100ms] shadow-lg"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[150ms] shadow-lg"><i
+                                    class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-lg font-bold">David Miller</h4>
+                    <span class="text-accentTeal text-sm font-semibold">Lead Engineer</span>
+                </div>
+                <!-- Team 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative rounded-xl overflow-hidden border border-borderColor mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+                            alt="Anna"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:grayscale">
+                        <!-- Social Overlay -->
+                        <div
+                            class="absolute inset-0 bg-accentTeal/60 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[50ms] shadow-lg"><i
+                                    class="fab fa-twitter"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[100ms] shadow-lg"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[150ms] shadow-lg"><i
+                                    class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-lg font-bold">Anna West</h4>
+                    <span class="text-accentTeal text-sm font-semibold">UI/UX Designer</span>
+                </div>
+                <!-- Team 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative rounded-xl overflow-hidden border border-borderColor mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+                            alt="James"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:grayscale">
+                        <!-- Social Overlay -->
+                        <div
+                            class="absolute inset-0 bg-accentTeal/60 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[50ms] shadow-lg"><i
+                                    class="fab fa-twitter"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[100ms] shadow-lg"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[150ms] shadow-lg"><i
+                                    class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-lg font-bold">James Carter</h4>
+                    <span class="text-accentTeal text-sm font-semibold">Project Manager</span>
+                </div>
+                <!-- Team 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative rounded-xl overflow-hidden border border-borderColor mb-4 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+                            alt="Maya"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:grayscale">
+                        <!-- Social Overlay -->
+                        <div
+                            class="absolute inset-0 bg-accentTeal/60 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-500 z-10">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[50ms] shadow-lg"><i
+                                    class="fab fa-twitter"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[100ms] shadow-lg"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-black hover:text-accentTeal transition-all duration-300 transform translate-y-4 group-hover:translate-y-0 delay-[150ms] shadow-lg"><i
+                                    class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-lg font-bold">Maya Lin</h4>
+                    <span class="text-accentTeal text-sm font-semibold">Marketing Head</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-24 bg-bgCard border-y border-borderColor" id="blog">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                Blog</div>
+            <h2 class="text-4xl text-white font-bold mb-12 leading-tight">Latest insights and news</h2>
+
+            <div class="flex flex-col gap-8 text-left max-w-[1000px] mx-auto">
+                <!-- Blog 1 -->
+                <div
+                    class="flex flex-col md:flex-row bg-bgMain border border-borderColor rounded-xl overflow-hidden hover:border-accentTeal transition-all duration-300 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80"
+                        alt="Blog" class="w-full md:w-[350px] md:h-auto h-48 object-cover border-r border-borderColor">
+                    <div class="p-8 flex flex-col justify-center">
+                        <span class="text-accentTeal text-sm font-semibold tracking-wide mb-3 block"><i
+                                class="far fa-calendar-alt mr-1"></i> Oct 24, 2026 &nbsp;|&nbsp; <i
+                                class="far fa-folder mr-1"></i> Technology</span>
+                        <h3 class="text-white text-2xl font-bold mb-6">How AI is reshaping modern enterprise software
+                            development</h3>
+                        <a href="#"
+                            class="inline-flex items-center justify-center px-6 py-2.5 rounded-full font-semibold text-white border border-borderColor group-hover:border-accentTeal group-hover:text-accentTeal transition-all w-max">Read
+                            Article</a>
+                    </div>
+                </div>
+                <!-- Blog 2 -->
+                <div
+                    class="flex flex-col md:flex-row bg-bgMain border border-borderColor rounded-xl overflow-hidden hover:border-accentTeal transition-all duration-300 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80"
+                        alt="Blog" class="w-full md:w-[350px] md:h-auto h-48 object-cover border-r border-borderColor">
+                    <div class="p-8 flex flex-col justify-center">
+                        <span class="text-accentTeal text-sm font-semibold tracking-wide mb-3 block"><i
+                                class="far fa-calendar-alt mr-1"></i> Oct 18, 2026 &nbsp;|&nbsp; <i
+                                class="far fa-folder mr-1"></i> Design</span>
+                        <h3 class="text-white text-2xl font-bold mb-6">The subtle psychology behind high-converting
+                            landing pages</h3>
+                        <a href="#"
+                            class="inline-flex items-center justify-center px-6 py-2.5 rounded-full font-semibold text-white border border-borderColor group-hover:border-accentTeal group-hover:text-accentTeal transition-all w-max">Read
+                            Article</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24" id="faq">
+        <div class="w-full max-w-[800px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                    FAQ</div>
+                <h2 class="text-4xl text-white font-bold leading-tight">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-bgCard border border-borderColor rounded-xl overflow-hidden">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-lg hover:text-accentTeal transition-colors text-left focus:outline-none">
+                        What is your typical project timeline?
+                        <span class="faq-icon transition-transform duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-400 px-6 pb-6 pt-2 border-t border-borderColor/50">
+                            Our typical project timeline ranges from 4 to 12 weeks depending on the scope and
+                            complexity. A standard corporate website usually takes around 4-6 weeks, while complex web
+                            applications can take up to 12 weeks.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-bgCard border border-borderColor rounded-xl overflow-hidden">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-lg hover:text-accentTeal transition-colors text-left focus:outline-none">
+                        Do you provide post-launch support and maintenance?
+                        <span class="faq-icon transition-transform duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-400 px-6 pb-6 pt-2 border-t border-borderColor/50">
+                            Absolutely. We offer several tiers of post-launch support, including regular security
+                            updates, performance monitoring, and retainer hours for continued feature development to
+                            ensure your product scales with your business.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-bgCard border border-borderColor rounded-xl overflow-hidden">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-lg hover:text-accentTeal transition-colors text-left focus:outline-none">
+                        What tech stack do you specialize in?
+                        <span class="faq-icon transition-transform duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-400 px-6 pb-6 pt-2 border-t border-borderColor/50">
+                            We specialize in modern, high-performance web technologies. Our primary stack includes
+                            React/Next.js for the frontend, Node.js or Python for the backend, and TailwindCSS for
+                            styling. We also build native mobile apps using React Native.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-bgCard border border-borderColor rounded-xl overflow-hidden">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-bold p-6 text-white text-lg hover:text-accentTeal transition-colors text-left focus:outline-none">
+                        How does your payment structure work?
+                        <span class="faq-icon transition-transform duration-300">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-gray-400 px-6 pb-6 pt-2 border-t border-borderColor/50">
+                            We typically structure payments in milestones: 30% upfront to commence work, 40% upon
+                            completion of design/development halfway points, and the final 30% prior to official launch.
+                            We are transparent about costs from day one.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive Contact Block & Footer Links -->
+    <footer id="contact" class="bg-bgMain pt-20">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <!-- Asymmetrical Contact Box -->
+            <div
+                class="flex flex-col lg:flex-row bg-bgCard border border-borderColor rounded-2xl overflow-hidden shadow-2xl mb-24">
+
+                <!-- Left Mint Teal Information block -->
+                <div class="w-full lg:w-2/5 bg-accentTeal p-10 lg:p-14 flex flex-col justify-center text-black">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-4">Say hello or drop us a message!</h2>
+                    <p class="font-semibold text-black/70 mb-10 text-lg">We're always excited to discuss new digital
+                        projects.</p>
+
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-envelope text-xl mt-1"></i>
+                        <div>
+                            <h5 class="font-bold text-lg mb-1">Email Address</h5>
+                            <span class="font-semibold text-black/70">hello@nexai.agency</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-phone-alt text-xl mt-1"></i>
+                        <div>
+                            <h5 class="font-bold text-lg mb-1">Phone Number</h5>
+                            <span class="font-semibold text-black/70">+1 (555) 123-4567</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-10">
+                        <i class="fas fa-map-marker-alt text-xl mt-1"></i>
+                        <div>
+                            <h5 class="font-bold text-lg mb-1">Location</h5>
+                            <span class="font-semibold text-black/70">123 Innovation Drive, NY 10012</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition"><i
+                                class="fab fa-dribbble"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Dark Form Side -->
+                <div class="w-full lg:w-3/5 p-10 lg:p-14 bg-bgCard">
+                    <form id="contact-form" class="flex flex-col gap-6" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">First Name</label>
+                                <input type="text" id="fname" name="fname" required
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="John">
+                                <span class="error-msg text-xs text-red-500 hidden">First name is required</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">Last Name</label>
+                                <input type="text" id="lname" name="lname" required
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="Doe">
+                                <span class="error-msg text-xs text-red-500 hidden">Last name is required</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-white font-semibold">Email Address</label>
+                            <input type="email" id="email" name="email" required
+                                class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                placeholder="john@example.com">
+                            <span class="error-msg text-xs text-red-500 hidden">Please enter a valid email
+                                address</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-white font-semibold">Phone Number</label>
+                            <div class="flex gap-2">
+                                <select id="country-code"
+                                    class="bg-bgCard border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition w-32">
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                    <option value="+1">🇨🇦 +1</option>
+                                    <option value="+49">🇩🇪 +49</option>
+                                    <option value="+33">🇫🇷 +33</option>
+                                    <option value="+81">🇯🇵 +81</option>
+                                    <option value="+86">🇨🇳 +86</option>
+                                    <option value="+55">🇧🇷 +55</option>
+                                    <option value="+27">🇿🇦 +27</option>
+                                    <option value="+971">🇦🇪 +971</option>
+                                    <option value="+966">🇸🇦 +966</option>
+                                    <option value="+65">🇸🇬 +65</option>
+                                    <option value="+39">🇮🇹 +39</option>
+                                    <option value="+34">🇪🇸 +34</option>
+                                    <option value="+92">🇵🇰 +92</option>
+                                    <option value="+880">🇧🇩 +880</option>
+                                    <option value="+7">🇷🇺 +7</option>
+                                    <option value="+52">🇲🇽 +52</option>
+                                    <option value="+62">🇮🇩 +62</option>
+                                    <option value="+63">🇵🇭 +63</option>
+                                    <option value="+84">🇻🇳 +84</option>
+                                    <option value="+90">🇹🇷 +90</option>
+                                    <option value="+20">🇪🇬 +20</option>
+                                    <option value="+234">🇳🇬 +234</option>
+                                    <option value="+54">🇦🇷 +54</option>
+                                    <option value="+57">🇨🇴 +57</option>
+                                    <option value="+60">🇲🇾 +60</option>
+                                    <option value="+66">🇹🇭 +66</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" required
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition flex-1"
+                                    placeholder="555 000-0000">
+                            </div>
+                            <span class="error-msg text-xs text-red-500 hidden">Please enter a valid phone number (10-15
+                                digits)</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-white font-semibold">Subject Inquiry</label>
+                            <select id="subject" name="subject" required
+                                class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition appearance-none">
+                                <option value="" class="bg-bgCard">Select a Subject</option>
+                                <option value="web-dev" class="bg-bgCard">Web Development</option>
+                                <option value="ui-ux" class="bg-bgCard">UI/UX Design</option>
+                                <option value="mobile-app" class="bg-bgCard">Mobile App Development</option>
+                                <option value="marketing" class="bg-bgCard">Digital Marketing</option>
+                                <option value="ai-solutions" class="bg-bgCard">AI Solutions</option>
+                                <option value="other" class="bg-bgCard">Other</option>
+                            </select>
+                            <span class="error-msg text-xs text-red-500 hidden">Please select a subject for your
+                                inquiry</span>
+                        </div>
+                        <div class="flex flex-col gap-2 mb-4">
+                            <label class="text-white font-semibold">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition resize-none"
+                                placeholder="How can we help you?"></textarea>
+                            <span class="error-msg text-xs text-red-500 hidden">Message cannot be empty</span>
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-accentTeal hover:bg-accentTealHover text-black font-bold py-4 rounded-lg transition">Send
+                            Message</button>
+                        <div id="form-status" class="hidden text-center p-4 rounded-lg font-bold"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer Navigation -->
+        <div class="bg-[#060709] border-t border-borderColor pt-16 pb-6">
+            <div class="w-full max-w-[1320px] mx-auto px-6">
+                <!-- 4 Column Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+
+                    <!-- Branding Col -->
+                    <div class="lg:col-span-4">
+                        <a href="#"
+                            class="text-white text-2xl font-extrabold tracking-tight mb-4 inline-block">NexAI<span
+                                class="text-accentTeal">.</span></a>
+                        <p class="text-sm pr-4 mb-6">Premium digital solutions tailored for your business needs.</p>
+                    </div>
+
+                    <!-- Links Col 1 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-bold text-lg mb-6">Company</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="about.html" class="hover:text-accentTeal transition">About Us</a></li>
+                            <li><a href="#services" class="hover:text-accentTeal transition">Our Services</a></li>
+                            <li><a href="#portfolio" class="hover:text-accentTeal transition">Case Studies</a></li>
+                            <li><a href="blog-single.html" class="hover:text-accentTeal transition">Latest News</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Col 2 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-bold text-lg mb-6">Support</h4>
+                        <ul class="flex flex-col gap-3">
+                            <li><a href="contact.html" class="hover:text-accentTeal transition">Help Center</a></li>
+                            <li><a href="contact.html" class="hover:text-accentTeal transition">FAQ's</a></li>
+                            <li><a href="contact.html" class="hover:text-accentTeal transition">Contact Support</a></li>
+                            <li><a href="#" class="hover:text-accentTeal transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Subscribe Col -->
+                    <div class="lg:col-span-4 lg:pl-6">
+                        <h4 class="text-white font-bold text-lg mb-6">Subscribe</h4>
+                        <p class="mb-5 text-sm">Get the latest insights and updates directly to your inbox.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email"
+                                class="bg-transparent border border-borderColor border-r-0 py-3 px-4 outline-none rounded-l-full focus:border-accentTeal w-full text-white transition">
+                            <button
+                                class="bg-accentTeal hover:bg-accentTealHover text-black px-6 rounded-r-full transition"><i
+                                    class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="border-t border-borderColor pt-6 text-center text-sm">
+                    <p>&copy; 2026 NexAI Template. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Portfolio Filter Logic --
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('text-accentTeal', 'border-accentTeal', 'font-semibold');
+                        b.classList.add('text-white', 'border-transparent', 'font-medium');
+                    });
+                    btn.classList.add('text-accentTeal', 'border-accentTeal', 'font-semibold');
+                    btn.classList.remove('text-white', 'border-transparent', 'font-medium');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filterValue === 'all' || filterValue === category) {
+                            item.classList.remove('hidden');
+                            setTimeout(() => {
+                                item.classList.remove('opacity-0', 'scale-95');
+                                item.classList.add('opacity-100', 'scale-100');
+                                item.style.display = '';
+                            }, 50);
+                        } else {
+                            item.classList.remove('opacity-100', 'scale-100');
+                            item.classList.add('opacity-0', 'scale-95');
+                            setTimeout(() => {
+                                if (item.classList.contains('opacity-0')) {
+                                    item.classList.add('hidden');
+                                }
+                            }, 500);
+                        }
+                    });
+                });
+            });
+
+            // -- Testimonial Slider Logic --
+            const track = document.getElementById('testimonial-track');
+            const dots = document.querySelectorAll('.testi-dot');
+            let currentSlide = 0;
+            const totalSlides = dots.length;
+            let slideInterval;
+
+            function showSlide(index) {
+                // Slide the track
+                if (track) {
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                }
+
+                // Update dots
+                dots.forEach(d => {
+                    d.classList.remove('w-6', 'bg-accentTeal');
+                    d.classList.add('w-2', 'bg-borderColor');
+                });
+
+                if (dots[index]) {
+                    dots[index].classList.remove('w-2', 'bg-borderColor');
+                    dots[index].classList.add('w-6', 'bg-accentTeal');
+                }
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                let next = (currentSlide + 1) % totalSlides;
+                showSlide(next);
+            }
+
+            // Click dots
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval); // pause auto-rotate if tapped manually
+                    showSlide(idx);
+                    slideInterval = setInterval(nextSlide, 5000); // restart
+                });
+            });
+
+            // Initialize auto-rotate
+            if (totalSlides > 0) {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            // -- Mobile Menu Toggle Logic --
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        // Open Menu
+                        mobileMenu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        mobileBtn.classList.add('rotate-90');
+                        document.body.classList.add('overflow-hidden');
+                    } else {
+                        // Close Menu
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    }
+                });
+
+                // Close menu when clicking a mobile link
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        isMenuOpen = false;
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    });
+                });
+            }
+
+            // -- FAQ Smooth Accordion Logic --
+            const faqs = document.querySelectorAll('.faq-item');
+            faqs.forEach(faq => {
+                const btn = faq.querySelector('.faq-btn');
+                const content = faq.querySelector('.faq-content');
+                const icon = faq.querySelector('.faq-icon');
+
+                btn.addEventListener('click', () => {
+                    const isOpen = faq.classList.contains('open');
+
+                    faqs.forEach(other => {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-content').style.maxHeight = '0px';
+                        other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        faq.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // -- Spotlight Card Glow Effect --
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--x', `${x}px`);
+                    card.style.setProperty('--y', `${y}px`);
+                });
+            });
+
+            // -- Typewriter Effect --
+            const words = ["Technology", "Design", "Innovation", "Strategy"];
+            let wordIndex = 0; let charIndex = 0; let isDeleting = false;
+            function typeString() {
+                const currentWord = words[wordIndex];
+                const typewriter = document.getElementById('typewriter');
+                if (!typewriter) return;
+
+                if (isDeleting) {
+                    typewriter.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                    if (charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; setTimeout(typeString, 600); return; }
+                } else {
+                    typewriter.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === currentWord.length) { isDeleting = true; setTimeout(typeString, 2500); return; }
+                }
+                setTimeout(typeString, isDeleting ? 40 : 120);
+            }
+            if (document.getElementById('typewriter')) typeString();
+
+            // -- Animated Number Counters --
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                entry.target.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCounter();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            // -- ScrollSpy Logic --
+            const sections = document.querySelectorAll('section[id], footer[id], div[id="home"]');
+            const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+            window.addEventListener('scroll', () => {
+                let current = "";
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-accentTeal', 'active-link');
+                    link.classList.add('text-white');
+                    if (link.getAttribute('data-section') === current) {
+                        link.classList.add('text-accentTeal', 'active-link');
+                        link.classList.remove('text-white');
+                    }
+                });
+            });
+
+            // -- Contact Form Validation --
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let isValid = true;
+                    const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
+                    const status = document.getElementById('form-status');
+
+                    inputs.forEach(input => {
+                        const errorMsg = input.closest('.flex-col').querySelector('.error-msg');
+
+                        let isInputValid = true;
+                        if (!input.value.trim()) {
+                            isInputValid = false;
+                        } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+                            isInputValid = false;
+                        } else if (input.id === 'phone' && !/^[0-9\s\-]{7,15}$/.test(input.value)) {
+                            isInputValid = false;
+                        }
+
+                        if (!isInputValid) {
+                            input.classList.add('border-red-500');
+                            input.classList.remove('border-borderColor');
+                            if (errorMsg) errorMsg.classList.remove('hidden');
+                            isValid = false;
+                        } else {
+                            input.classList.remove('border-red-500');
+                            input.classList.add('border-borderColor');
+                            if (errorMsg) errorMsg.classList.add('hidden');
+                        }
+                    });
+
+                    if (isValid) {
+                        status.classList.remove('hidden', 'bg-red-500/20', 'text-red-500');
+                        status.classList.add('bg-accentTeal/20', 'text-accentTeal');
+                        status.innerText = "Thank you! Your message has been sent successfully.";
+                        contactForm.reset();
+                        setTimeout(() => status.classList.add('hidden'), 5000);
+                    }
+                });
+            }
+
+            // -- Scroll to Top Logic --
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0);
+            });
+
+            // -- Lenis & Parallax Initialization --
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ({ scroll }) => {
+                // Background Shapes Parallax
+                document.querySelectorAll('.parallax-shape').forEach(shape => {
+                    const speed = shape.getAttribute('data-speed') || 0.1;
+                    shape.style.transform = `translateY(${scroll * speed}px)`;
+                });
+
+                // Hero Image Parallax
+                const heroParallax = document.querySelector('.hero-parallax');
+                if (heroParallax) {
+                    heroParallax.style.transform = `translateY(${scroll * 0.12}px)`;
+                }
+
+                // Header Hide/Show on Scroll
+                const header = document.getElementById('header');
+                if (scroll > 100) {
+                    header.classList.add('py-2', 'bg-bgCard/98');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('py-2', 'bg-bgCard/98');
+                    header.classList.add('py-4');
+                }
+            });
+
+            // Section Reveal Animation
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('reveal-hidden');
+                revealObserver.observe(section);
+            });
+
+        });
+    </script>
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top"
+        class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accentTeal text-black flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 z-[100] hover:-translate-y-1 hover:bg-accentTealHover">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+
+</html>

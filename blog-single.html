@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Blog Single</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <style>
+        /* Section Reveal Animations */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Scroll Fix for Lenis */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { bgMain: '#0b0d10', bgCard: '#15181e', bgCardHover: '#1c2028', accentTeal: '#00e5a3', accentTealHover: '#00c78c', borderColor: '#232830' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bgMain text-gray-400 font-sans leading-relaxed overflow-x-hidden pt-20">
+
+    <!-- Parallax Background Shapes -->
+    <div class="parallax-shape fixed top-[15%] left-[-5%] w-[400px] h-[400px] bg-accentTeal/5 rounded-full blur-[120px] pointer-events-none z-[-1]"
+        data-speed="0.05"></div>
+    <div class="parallax-shape fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-accentTeal/10 rounded-full blur-[150px] pointer-events-none z-[-1]"
+        data-speed="0.1"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 py-4 lg:py-4 bg-bgCard/95 backdrop-blur-md border-b border-borderColor shadow-md transition-all duration-300">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight">NexAI<span
+                    class="text-accentTeal">.</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="index.html" class="text-white font-medium transition hover:text-accentTeal">Home</a>
+                    </li>
+                    <li><a href="about.html" class="text-white font-medium transition hover:text-accentTeal">About
+                            Us</a></li>
+                    <li><a href="index.html#services"
+                            class="text-white font-medium transition hover:text-accentTeal">Services</a></li>
+                    <li><a href="index.html#portfolio"
+                            class="text-white font-medium transition hover:text-accentTeal">Portfolio</a></li>
+                    <li><a href="contact.html"
+                            class="text-white font-medium transition hover:text-accentTeal">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html"
+                    class="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300">Get
+                    a Quote</a>
+                <button class="lg:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Article Header Hero -->
+    <section class="py-16 md:py-24 border-b border-borderColor relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-accentTeal/5 blur-[100px] rounded-full h-1/2 w-1/2 left-1/4 top-10 pointer-events-none">
+        </div>
+        <div class="w-full max-w-[900px] mx-auto px-6 text-center relative z-10">
+
+            <div class="flex items-center justify-center gap-3 text-sm font-semibold tracking-widest uppercase mb-8">
+                <a href="index.html" class="text-gray-400 hover:text-white transition">Home</a>
+                <span class="text-borderColor"><i class="fas fa-chevron-right text-xs"></i></span>
+                <span class="text-gray-400">Blog</span>
+                <span class="text-borderColor"><i class="fas fa-chevron-right text-xs"></i></span>
+                <span class="text-accentTeal border-b border-accentTeal pb-0.5">Technology</span>
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-6 border border-accentTeal/20">
+                Featured Insight</div>
+            <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight">How AI is
+                reshaping modern enterprise software development</h1>
+
+            <div
+                class="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mt-8 border-t border-borderColor pt-8">
+                <!-- Author -->
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80"
+                        alt="David"
+                        class="w-14 h-14 rounded-full border-2 border-accentTeal object-cover shadow-[0_0_15px_rgba(0,229,163,0.3)]">
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-sm">Written by</h4>
+                        <p class="text-accentTeal font-medium text-sm">David Miller</p>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="w-full sm:w-px h-px sm:h-12 bg-borderColor"></div>
+                <!-- Date -->
+                <div class="flex items-center gap-4">
+                    <i class="far fa-calendar-alt text-2xl text-gray-500"></i>
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-sm">Published On</h4>
+                        <p class="text-gray-400 text-sm">Oct 24, 2026</p>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="w-full sm:w-px h-px sm:h-12 bg-borderColor"></div>
+                <!-- Read time -->
+                <div class="flex items-center gap-4">
+                    <i class="far fa-clock text-2xl text-gray-500"></i>
+                    <div class="text-left">
+                        <h4 class="text-white font-bold text-sm">Reading Time</h4>
+                        <p class="text-gray-400 text-sm">8 Min Read</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Hero Image -->
+    <section class="-mt-12 max-w-[1320px] mx-auto px-6 relative z-10 w-full">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80"
+            alt="Blog Cover"
+            class="w-full h-[400px] md:h-[600px] object-cover rounded-2xl shadow-2xl border border-borderColor">
+    </section>
+
+    <!-- Core Article Content -->
+    <article class="py-20 w-full max-w-[800px] mx-auto px-6">
+
+        <!-- Intro Paragraph -->
+        <p class="text-xl md:text-2xl leading-relaxed text-white font-medium mb-12">Artificial Intelligence is no longer
+            a fringe experimental technology. It has fundamentally integrated itself into the core of how enterprise
+            software is built, managed, and deployed at scale.</p>
+
+        <h2 class="text-3xl text-white font-bold mb-6 mt-12">The Shift from Manual to Cognitive Coding</h2>
+        <p class="mb-6 text-lg leading-relaxed text-gray-300">Historically, software development has been a deeply
+            manual process requiring massive teams of engineers to handle boilerplate code, infrastructure scaling, and
+            monolithic architectures. Today, machine learning models are assisting developers by auto-generating complex
+            components, leaving human engineers to focus on high-level system architecture and business logic.</p>
+        <p class="mb-6 text-lg leading-relaxed text-gray-300">This shift has resulted in faster delivery times,
+            substantially reduced overhead across major IT departments, and a radical rethink of agile methodologies.
+        </p>
+
+        <!-- Blockquote -->
+        <blockquote
+            class="border-l-4 border-accentTeal pl-6 my-12 bg-bgCard p-8 rounded-r-2xl italic text-xl md:text-2xl text-white font-medium shadow-lg relative overflow-hidden">
+            <div class="absolute -top-4 -left-2 text-6xl text-accentTeal/10 opacity-50 font-serif">"</div>
+            "AI is doing to coding what the assembly line did to manufacturing. It's standardizing the mundane so human
+            creativity can flourish."
+        </blockquote>
+
+        <h2 class="text-3xl text-white font-bold mb-6 mt-12">Key Areas of Disruption</h2>
+        <ul class="space-y-6 mb-12">
+            <li class="flex items-start gap-4">
+                <div
+                    class="w-8 h-8 rounded-full bg-accentTeal/10 text-accentTeal flex items-center justify-center shrink-0 mt-1">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <div>
+                    <strong class="text-white text-lg block mb-1">Predictive Bug Detection</strong>
+                    <p class="text-gray-300 leading-relaxed">AI models analyze millions of lines of code to spot
+                        vulnerabilities and logic errors before they are ever committed to the main branch, saving
+                        countless hours in QA.</p>
+                </div>
+            </li>
+            <li class="flex items-start gap-4">
+                <div
+                    class="w-8 h-8 rounded-full bg-accentTeal/10 text-accentTeal flex items-center justify-center shrink-0 mt-1">
+                    <i class="fas fa-vial"></i>
+                </div>
+                <div>
+                    <strong class="text-white text-lg block mb-1">Automated QA Testing</strong>
+                    <p class="text-gray-300 leading-relaxed">Writing unit tests is tedious. Modern AI tools can
+                        instantly generate 100% test coverage for complex microservices by introspecting the AST.</p>
+                </div>
+            </li>
+            <li class="flex items-start gap-4">
+                <div
+                    class="w-8 h-8 rounded-full bg-accentTeal/10 text-accentTeal flex items-center justify-center shrink-0 mt-1">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div>
+                    <strong class="text-white text-lg block mb-1">DevOps Optimization</strong>
+                    <p class="text-gray-300 leading-relaxed">AI predicts server load and dynamically provisions or
+                        scales down cloud infrastructure without human intervention based on real-time global traffic
+                        analytics.</p>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Inline Code / Image Block -->
+        <div class="w-full my-12 rounded-2xl overflow-hidden border border-borderColor group cursor-pointer relative">
+            <div
+                class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-500 z-10 pointer-events-none">
+            </div>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+                alt="Code Screen" class="w-full h-[300px] object-cover group-hover:scale-105 transition duration-700">
+            <div
+                class="absolute bottom-4 left-4 z-20 bg-bgCard/80 backdrop-blur text-sm px-4 py-2 rounded-lg text-white font-mono">
+                Figure 1: AI copilot interface</div>
+        </div>
+
+        <h3 class="text-2xl text-white font-bold mb-4 mt-8">What this means for the modern developer</h3>
+        <p class="mb-6 text-lg leading-relaxed text-gray-300">Developers will transition from being "code writers" to
+            "code reviewers." The skill of the future is not simply writing an algorithm, but understanding how to
+            prompt, orchestrate, and validate the output of narrow AI agents working in tandem.</p>
+
+        <!-- Mock Terminal -->
+        <div class="bg-bgCard p-6 rounded-xl border border-borderColor my-10 shadow-2xl">
+            <div class="flex gap-2 mb-4 border-b border-borderColor pb-4">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <p class="font-mono text-gray-500 text-sm mb-2">// Example: Prompt-driven dev pipeline</p>
+            <div class="text-white font-mono text-sm sm:text-base leading-loose">
+                <span class="text-accentTeal">></span> git init cognitive-microservice<br>
+                <span class="text-accentTeal">></span> ai-cli generate auth-module --provider oauth2<br>
+                <span class="text-accentTeal">></span> ai-cli deploy --target production<br>
+                <span class="text-gray-400 animate-pulse">Building deployment payload...</span><br>
+                <span class="text-green-400">Deploying successfully to node-xyz.</span>
+            </div>
+        </div>
+
+        <p class="mb-10 text-lg leading-relaxed text-gray-300">The agencies and technical teams that embrace this
+            cognitive transformation will scale flawlessly, while those tethered to legacy processes will struggle to
+            meet the rapidly shrinking timelines demanded by modern enterprise clients.</p>
+
+        <!-- Newsletter embedded in blog -->
+        <div class="bg-accentTeal/10 border border-accentTeal/30 rounded-2xl p-8 my-16 text-center">
+            <h3 class="text-2xl text-white font-bold mb-3">Enjoying this article?</h3>
+            <p class="text-gray-300 mb-6">Join 25,000+ developers getting our weekly insights directly to their inbox.
+            </p>
+            <div class="flex max-w-[400px] mx-auto">
+                <input type="email" placeholder="email@example.com"
+                    class="bg-bgCard border border-borderColor border-r-0 py-3 px-4 outline-none rounded-l-lg focus:border-accentTeal w-full text-white transition">
+                <button
+                    class="bg-accentTeal hover:bg-accentTealHover text-black font-semibold px-6 rounded-r-lg transition">Subscribe</button>
+            </div>
+        </div>
+
+        <!-- Tags and Share -->
+        <div
+            class="flex flex-col md:flex-row items-center justify-between border-t border-b border-borderColor py-8 mt-16 gap-6">
+            <div class="flex items-center gap-3 flex-wrap">
+                <span class="text-white font-bold mr-2">Tags:</span>
+                <a href="#"
+                    class="bg-bgCard border border-borderColor text-sm px-4 py-1.5 rounded-full hover:border-accentTeal hover:text-accentTeal transition text-gray-300">Software</a>
+                <a href="#"
+                    class="bg-bgCard border border-borderColor text-sm px-4 py-1.5 rounded-full hover:border-accentTeal hover:text-accentTeal transition text-gray-300">Machine
+                    Learning</a>
+                <a href="#"
+                    class="bg-bgCard border border-borderColor text-sm px-4 py-1.5 rounded-full hover:border-accentTeal hover:text-accentTeal transition text-gray-300">DevOps</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="text-white font-bold">Share:</span>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-white hover:bg-accentTeal hover:border-accentTeal hover:text-black transition"><i
+                        class="fab fa-twitter"></i></a>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-white hover:bg-accentTeal hover:border-accentTeal hover:text-black transition"><i
+                        class="fab fa-linkedin-in"></i></a>
+                <a href="#"
+                    class="w-10 h-10 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-white hover:bg-accentTeal hover:border-accentTeal hover:text-black transition"><i
+                        class="fas fa-link"></i></a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Related Articles -->
+    <section class="py-24 bg-bgCard border-t border-borderColor">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-3xl lg:text-4xl text-white font-bold">Read Next...</h2>
+                <a href="index.html#blog"
+                    class="text-accentTeal font-semibold hidden sm:block hover:text-white transition">View All Posts <i
+                        class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Blog 2 -->
+                <div
+                    class="flex flex-col md:flex-row bg-bgMain border border-borderColor rounded-xl overflow-hidden hover:border-accentTeal hover:shadow-[0_10px_30px_rgba(0,229,163,0.1)] transition-all duration-300 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80"
+                        alt="Blog" class="w-full md:w-[280px] md:h-auto h-48 object-cover border-r border-borderColor">
+                    <div class="p-8 flex flex-col justify-center">
+                        <span class="text-accentTeal text-sm font-semibold tracking-wide mb-3 block"><i
+                                class="far fa-folder mr-1"></i> Design</span>
+                        <h3 class="text-white text-xl font-bold mb-4 leading-tight">The subtle psychology behind
+                            high-converting landing pages</h3>
+                        <a href="#"
+                            class="text-sm font-semibold text-gray-400 group-hover:text-accentTeal transition-all w-max inline-flex items-center gap-1 mt-auto">Read
+                            Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- Blog 3 -->
+                <div
+                    class="flex flex-col md:flex-row bg-bgMain border border-borderColor rounded-xl overflow-hidden hover:border-accentTeal hover:shadow-[0_10px_30px_rgba(0,229,163,0.1)] transition-all duration-300 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80"
+                        alt="Blog" class="w-full md:w-[280px] md:h-auto h-48 object-cover border-r border-borderColor">
+                    <div class="p-8 flex flex-col justify-center">
+                        <span class="text-accentTeal text-sm font-semibold tracking-wide mb-3 block"><i
+                                class="far fa-folder mr-1"></i> Operations</span>
+                        <h3 class="text-white text-xl font-bold mb-4 leading-tight">Scaling remote development teams
+                            without sacrificing core culture</h3>
+                        <a href="#"
+                            class="text-sm font-semibold text-gray-400 group-hover:text-accentTeal transition-all w-max inline-flex items-center gap-1 mt-auto">Read
+                            Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="index.html#blog"
+                class="text-accentTeal font-semibold block sm:hidden text-center mt-8 hover:text-white transition">View
+                All Posts <i class="fas fa-arrow-right ml-1"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#060709] border-t border-borderColor pt-16 pb-6 mt-0">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+                <div class="lg:col-span-4">
+                    <a href="#" class="text-white text-2xl font-extrabold tracking-tight mb-4 inline-block">NexAI<span
+                            class="text-accentTeal">.</span></a>
+                    <p class="text-sm pr-4 mb-6">Premium digital solutions tailored for your business needs.</p>
+                </div>
+                <!-- Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-lg mb-6">Company</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li><a href="about.html" class="hover:text-accentTeal transition">About Us</a></li>
+                        <li><a href="index.html#services" class="hover:text-accentTeal transition">Our Services</a></li>
+                        <li><a href="index.html#portfolio" class="hover:text-accentTeal transition">Case Studies</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-lg mb-6">Support</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li><a href="contact.html" class="hover:text-accentTeal transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-accentTeal transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-4 lg:pl-6">
+                    <h4 class="text-white font-bold text-lg mb-6">Subscribe</h4>
+                    <p class="mb-5 text-sm border-none">Get the latest insights and updates directly to your inbox.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="bg-transparent border border-borderColor border-r-0 py-3 px-4 outline-none rounded-l-full focus:border-accentTeal w-full text-white transition">
+                        <button
+                            class="bg-accentTeal hover:bg-accentTealHover text-black px-6 rounded-r-full transition"><i
+                                class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-borderColor pt-6 text-center text-sm">
+                <p>&copy; 2026 NexAI Template. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Scroll to Top Logic --
+            const scrollToTopBtn = document.createElement('button');
+            scrollToTopBtn.id = 'scroll-to-top';
+            scrollToTopBtn.className = 'fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accentTeal text-black flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 z-[100] hover:-translate-y-1 hover:bg-accentTealHover';
+            scrollToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            document.body.appendChild(scrollToTopBtn);
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0);
+            });
+
+            // -- Lenis & Parallax Initialization --
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ({ scroll }) => {
+                document.querySelectorAll('.parallax-shape').forEach(shape => {
+                    const speed = shape.getAttribute('data-speed') || 0.1;
+                    shape.style.transform = `translateY(${scroll * speed}px)`;
+                });
+            });
+
+            // Section Reveal Animation
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('reveal-hidden');
+                revealObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

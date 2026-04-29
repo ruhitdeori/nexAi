@@ -1,0 +1,35 @@
+.btn {
+    @include flex-center;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-pill);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: $transition-speed;
+    cursor: pointer;
+    border: none;
+    outline: none;
+
+    &-primary {
+        background: var(--accent-gradient);
+        color: #fff;
+        box-shadow: 0 4px 15px var(--accent-neon-glow);
+
+        &:hover {
+            box-shadow: 0 6px 20px rgba(20, 184, 166, 0.6);
+            transform: translateY(-2px);
+        }
+    }
+
+    &-outline {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+
+        &:hover {
+            border-color: var(--accent-neon);
+            color: var(--accent-neon);
+            transform: translateY(-2px);
+        }
+    }
+}

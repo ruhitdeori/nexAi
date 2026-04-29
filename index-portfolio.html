@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI — Creative Studio & Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#111110',
+                        charcoalLight: '#1a1a18',
+                        charcoalCard: '#161614',
+                        lime: '#d4f50e',
+                        limeHover: '#c5e50a',
+                        limeDim: 'rgba(212,245,14,0.1)',
+                    },
+                    fontFamily: { sans: ['ClashDisplay-Variable', 'ClashDisplay', 'sans-serif'], mono: ['DM Mono', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: #111110; }
+        .reveal-hidden { opacity: 0; transform: translateY(28px); transition: all 0.75s cubic-bezier(0.2,0,0.2,1); }
+        .reveal-visible { opacity: 1; transform: translateY(0); }
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .card-lift { transition: transform 0.35s ease; }
+        .card-lift:hover { transform: translateY(-8px); }
+        .filter-btn.active { background: #d4f50e; color: #111110; border-color: #d4f50e; }
+        .portfolio-item { transition: opacity 0.4s ease; }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)   scale(1); }
+        }
+        .card-animate { animation: cardIn 0.45s cubic-bezier(0.2,0,0.2,1) both; }
+        .marquee-track { display: flex; gap: 3rem; animation: marqueeScroll 20s linear infinite; white-space: nowrap; }
+        @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .big-num { font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 800; line-height: 1; }
+        summary::-webkit-details-marker { display:none; }
+    </style>
+</head>
+<body class="text-stone-400 font-sans overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-5 border-b border-white/5 bg-charcoal/90 backdrop-blur-xl" id="header">
+        <div class="w-full max-w-[1400px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight">Nex<span class="text-lime">AI</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="#home" class="text-lime font-semibold text-sm">Home</a></li>
+                    <li><a href="#work" class="text-stone-400 hover:text-white text-sm transition">Work</a></li>
+                    <li><a href="#about" class="text-stone-400 hover:text-white text-sm transition">Studio</a></li>
+                    <li><a href="#services" class="text-stone-400 hover:text-white text-sm transition">Services</a></li>
+                    <li><a href="#contact" class="text-stone-400 hover:text-white text-sm transition">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm text-charcoal bg-lime hover:bg-limeHover transition-all">
+                    Start a Project <i class="fas fa-arrow-right text-[10px]"></i>
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden absolute top-[100%] left-0 w-full h-screen bg-charcoal border-t border-white/5 flex flex-col items-center pt-16 gap-8 opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
+            <a href="#home" class="mobile-link text-white hover:text-lime text-2xl font-bold">Home</a>
+            <a href="#work" class="mobile-link text-white hover:text-lime text-2xl font-bold">Work</a>
+            <a href="#about" class="mobile-link text-white hover:text-lime text-2xl font-bold">Studio</a>
+            <a href="#services" class="mobile-link text-white hover:text-lime text-2xl font-bold">Services</a>
+            <a href="contact.html" class="mobile-link text-lime text-2xl font-bold mt-4">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex flex-col justify-between pt-28 pb-0 relative overflow-hidden" id="home">
+        <div class="absolute top-[-200px] right-[-200px] w-[700px] h-[700px] bg-lime/5 rounded-full blur-[200px] pointer-events-none"></div>
+
+        <div class="w-full max-w-[1400px] mx-auto px-6 flex-1 flex flex-col justify-center">
+            <!-- Marquee top label -->
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-[1px] bg-lime"></div>
+                <span class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono">Creative Studio · Est. 2016</span>
+            </div>
+
+            <!-- Oversized headline -->
+            <div class="mb-10">
+                <h1 class="text-white font-extrabold tracking-tight leading-[1.0]" style="font-size: clamp(3rem, 9vw, 8rem);">
+                    We Craft<br>
+                    <span class="text-lime">Experiences</span><br>
+                    That Convert
+                </h1>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+                <p class="text-stone-500 text-lg leading-relaxed max-w-[420px]">
+                    Brand identity, digital products, and campaign design that makes people stop scrolling and start buying.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#work" class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm text-charcoal bg-lime hover:bg-limeHover transition-all">
+                        View Our Work <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="text-stone-400 hover:text-white text-sm font-semibold inline-flex items-center gap-2 transition">
+                        Studio Story <i class="fas fa-arrow-down text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-width hero image -->
+        <div class="mt-16 w-full h-[420px] sm:h-[520px] overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1600&q=80"
+                alt="Creative Studio" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+            <!-- Floating stat chips -->
+            <div class="absolute bottom-8 left-6 flex gap-4 flex-wrap">
+                <div class="bg-charcoal/80 backdrop-blur border border-white/10 px-5 py-3 rounded-xl">
+                    <div class="text-white font-extrabold text-xl"><span class="counter" data-target="180">0</span>+</div>
+                    <div class="text-stone-500 text-xs font-bold uppercase tracking-wider">Projects</div>
+                </div>
+                <div class="bg-lime px-5 py-3 rounded-xl">
+                    <div class="text-charcoal font-extrabold text-xl"><span class="counter" data-target="12">0</span></div>
+                    <div class="text-charcoal/60 text-xs font-bold uppercase tracking-wider">Awards</div>
+                </div>
+                <div class="bg-charcoal/80 backdrop-blur border border-white/10 px-5 py-3 rounded-xl">
+                    <div class="text-white font-extrabold text-xl"><span class="counter" data-target="98">0</span>%</div>
+                    <div class="text-stone-500 text-xs font-bold uppercase tracking-wider">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scrolling Marquee -->
+    <div class="py-5 border-y border-white/5 overflow-hidden bg-charcoalLight">
+        <div class="marquee-track">
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Brand Identity</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Web Design</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Motion Graphics</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Campaign Creative</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Product Design</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Brand Identity</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Web Design</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Motion Graphics</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Campaign Creative</span>
+            <span class="text-lime text-sm">✦</span>
+            <span class="text-stone-600 text-sm font-bold uppercase tracking-widest">Product Design</span>
+            <span class="text-lime text-sm">✦</span>
+        </div>
+    </div>
+
+    <!-- Portfolio Work -->
+    <section class="py-24" id="work">
+        <div class="w-full max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 reveal-hidden">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-8 h-[2px] bg-lime"></div>
+                        <span class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono">Selected Work</span>
+                    </div>
+                    <h2 class="text-white font-extrabold leading-tight" style="font-size: clamp(2rem, 5vw, 3.5rem);">Projects That<br>Define Brands</h2>
+                </div>
+                <!-- Filter buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                    <button class="filter-btn active px-4 py-2 rounded-full text-xs font-bold border border-white/10 transition" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-white/10 text-stone-400 hover:text-white transition" data-filter="brand">Brand</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-white/10 text-stone-400 hover:text-white transition" data-filter="web">Web</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-white/10 text-stone-400 hover:text-white transition" data-filter="campaign">Campaign</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold border border-white/10 text-stone-400 hover:text-white transition" data-filter="product">Product</button>
+                </div>
+            </div>
+
+            <!-- Masonry-style portfolio grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="brand">
+                    <div class="h-[260px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Brand">
+                    </div>
+                    <div class="p-8 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Brand Identity</span>
+                            <h3 class="text-white text-lg font-bold">Lumina Wellness Rebranding</h3>
+                            <p class="text-stone-500 text-sm mt-2">Full visual identity system</p>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="web">
+                    <div class="h-[240px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Web">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Web Design</span>
+                            <h3 class="text-white text-lg font-bold">FinTrack SaaS Platform</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="campaign">
+                    <div class="h-[240px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Campaign">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Campaign Creative</span>
+                            <h3 class="text-white text-lg font-bold">Pulse Energy Launch</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="product">
+                    <div class="h-[240px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Product">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Product Design</span>
+                            <h3 class="text-white text-lg font-bold">MedCore App UI System</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="web">
+                    <div class="h-[240px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Web">
+                    </div>
+                    <div class="p-8 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Web Design</span>
+                            <h3 class="text-white text-lg font-bold">Venture Capital Fund Portal</h3>
+                            <p class="text-stone-500 text-sm mt-2">Investor dashboard & LP reporting</p>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item card-lift group rounded-3xl overflow-hidden border border-white/5 bg-charcoalCard relative reveal-hidden" data-category="brand">
+                    <div class="h-[240px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Brand">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-lime text-[10px] font-bold uppercase tracking-[0.2em] font-mono mb-2 block">Brand Identity</span>
+                            <h3 class="text-white text-lg font-bold">Apex Sport Identity</h3>
+                        </div>
+                        <a href="casestudy.html" class="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-white group-hover:bg-lime group-hover:text-charcoal group-hover:border-lime transition-all shrink-0 ml-4">
+                            <i class="fas fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio / About -->
+    <section class="py-24 border-t border-white/5" id="about">
+        <div class="w-full max-w-[1400px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-hidden">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-[2px] bg-lime"></div>
+                        <span class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono">The Studio</span>
+                    </div>
+                    <h2 class="text-white font-extrabold leading-tight mb-8" style="font-size: clamp(2rem, 5vw, 3.5rem);">Where Strategy Meets Craft</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">We're a collective of designers, strategists, and storytellers who believe great creative work is inseparable from business outcomes. Every pixel has a purpose.</p>
+                    <p class="text-stone-500 leading-relaxed mb-10">From zero-to-one brand launches to enterprise-level visual systems, we partner with teams who are serious about standing out.</p>
+                    <a href="contact.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-sm text-charcoal bg-lime hover:bg-limeHover transition-all">
+                        Work With Us <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <!-- Numbers grid -->
+                <div class="grid grid-cols-2 gap-6 reveal-hidden">
+                    <div class="border border-white/5 rounded-3xl p-8 bg-charcoalCard">
+                        <div class="big-num text-white mb-2"><span class="counter" data-target="180">0</span><span class="text-lime">+</span></div>
+                        <div class="text-stone-500 text-sm font-bold uppercase tracking-widest">Projects Delivered</div>
+                    </div>
+                    <div class="bg-lime rounded-3xl p-8">
+                        <div class="big-num text-charcoal mb-2"><span class="counter" data-target="12">0</span></div>
+                        <div class="text-charcoal/60 text-sm font-bold uppercase tracking-widest">Industry Awards</div>
+                    </div>
+                    <div class="bg-lime rounded-3xl p-8">
+                        <div class="big-num text-charcoal mb-2"><span class="counter" data-target="8">0</span></div>
+                        <div class="text-charcoal/60 text-sm font-bold uppercase tracking-widest">Years Active</div>
+                    </div>
+                    <div class="border border-white/5 rounded-3xl p-8 bg-charcoalCard">
+                        <div class="big-num text-white mb-2"><span class="counter" data-target="98">0</span><span class="text-lime">%</span></div>
+                        <div class="text-stone-500 text-sm font-bold uppercase tracking-widest">Client Retention</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-24 border-t border-white/5" id="services">
+        <div class="w-full max-w-[1400px] mx-auto px-6">
+            <div class="flex items-center gap-3 mb-6 reveal-hidden">
+                <div class="w-8 h-[2px] bg-lime"></div>
+                <span class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono">What We Do</span>
+            </div>
+            <h2 class="text-white font-extrabold leading-tight mb-16 reveal-hidden" style="font-size: clamp(2rem, 5vw, 3.5rem);">Our Creative<br>Capabilities</h2>
+
+            <!-- Horizontal list style services -->
+            <div class="space-y-0">
+                <div class="group flex items-center justify-between py-8 border-t border-white/5 hover:border-lime/30 transition-colors cursor-pointer reveal-hidden">
+                    <div class="flex items-center gap-8">
+                        <span class="text-stone-600 text-sm font-mono w-8">01</span>
+                        <h3 class="text-white text-2xl font-bold group-hover:text-lime transition-colors">Brand Identity & Strategy</h3>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-stone-600 text-sm hidden md:block">Logos · Guidelines · Voice</span>
+                        <i class="fas fa-arrow-right text-stone-600 group-hover:text-lime group-hover:translate-x-2 transition-all"></i>
+                    </div>
+                </div>
+                <div class="group flex items-center justify-between py-8 border-t border-white/5 hover:border-lime/30 transition-colors cursor-pointer reveal-hidden">
+                    <div class="flex items-center gap-8">
+                        <span class="text-stone-600 text-sm font-mono w-8">02</span>
+                        <h3 class="text-white text-2xl font-bold group-hover:text-lime transition-colors">UI/UX & Web Design</h3>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-stone-600 text-sm hidden md:block">Figma · Webflow · React</span>
+                        <i class="fas fa-arrow-right text-stone-600 group-hover:text-lime group-hover:translate-x-2 transition-all"></i>
+                    </div>
+                </div>
+                <div class="group flex items-center justify-between py-8 border-t border-white/5 hover:border-lime/30 transition-colors cursor-pointer reveal-hidden">
+                    <div class="flex items-center gap-8">
+                        <span class="text-stone-600 text-sm font-mono w-8">03</span>
+                        <h3 class="text-white text-2xl font-bold group-hover:text-lime transition-colors">Campaign Creative & Content</h3>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-stone-600 text-sm hidden md:block">Ad Creative · Video · Photography</span>
+                        <i class="fas fa-arrow-right text-stone-600 group-hover:text-lime group-hover:translate-x-2 transition-all"></i>
+                    </div>
+                </div>
+                <div class="group flex items-center justify-between py-8 border-t border-white/5 hover:border-lime/30 transition-colors cursor-pointer reveal-hidden">
+                    <div class="flex items-center gap-8">
+                        <span class="text-stone-600 text-sm font-mono w-8">04</span>
+                        <h3 class="text-white text-2xl font-bold group-hover:text-lime transition-colors">Motion & Animation</h3>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-stone-600 text-sm hidden md:block">After Effects · Lottie · 3D</span>
+                        <i class="fas fa-arrow-right text-stone-600 group-hover:text-lime group-hover:translate-x-2 transition-all"></i>
+                    </div>
+                </div>
+                <div class="group flex items-center justify-between py-8 border-t border-b border-white/5 hover:border-lime/30 transition-colors cursor-pointer reveal-hidden">
+                    <div class="flex items-center gap-8">
+                        <span class="text-stone-600 text-sm font-mono w-8">05</span>
+                        <h3 class="text-white text-2xl font-bold group-hover:text-lime transition-colors">Product & Packaging Design</h3>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-stone-600 text-sm hidden md:block">Print · Unboxing · Retail</span>
+                        <i class="fas fa-arrow-right text-stone-600 group-hover:text-lime group-hover:translate-x-2 transition-all"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 border-t border-white/5 bg-charcoalCard">
+        <div class="w-full max-w-[1400px] mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-3 mb-14 reveal-hidden">
+                <div class="w-8 h-[2px] bg-lime"></div>
+                <span class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono">Client Words</span>
+                <div class="w-8 h-[2px] bg-lime"></div>
+            </div>
+            <div class="relative max-w-[840px] mx-auto overflow-hidden">
+                <div id="testimonial-track" class="flex transition-transform duration-700 ease-[cubic-bezier(0.2,0,0.2,1)] w-full">
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6"><div class="absolute -inset-2 bg-lime/15 blur-xl rounded-full"></div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Alex" class="relative w-20 h-20 rounded-full border-2 border-lime object-cover"></div>
+                        <h4 class="text-white text-xl font-bold mb-1">Alex Thornton</h4>
+                        <p class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono mb-8">CEO, Lumina Wellness</p>
+                        <p class="text-white text-xl sm:text-2xl font-medium leading-relaxed max-w-[680px]">"NexAI didn't just redesign our brand — they gave us a visual language that finally matched our ambition. Leads doubled after the rebrand."</p>
+                    </div>
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6"><div class="absolute -inset-2 bg-lime/15 blur-xl rounded-full"></div>
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Priya" class="relative w-20 h-20 rounded-full border-2 border-lime object-cover"></div>
+                        <h4 class="text-white text-xl font-bold mb-1">Priya Mehta</h4>
+                        <p class="text-lime text-xs font-bold uppercase tracking-[0.2em] font-mono mb-8">Product Lead, FinTrack</p>
+                        <p class="text-white text-xl sm:text-2xl font-medium leading-relaxed max-w-[680px]">"The UI system they built for us is something our engineering team loves working with. Clean, scalable, and genuinely beautiful."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-12" id="testimonial-dots">
+                <button class="testi-dot w-6 h-2 rounded-full bg-lime transition-all duration-300"></button>
+                <button class="testi-dot w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="py-24 border-t border-white/5" id="contact">
+        <div class="w-full max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-white/5">
+                <!-- Left -->
+                <div class="w-full lg:w-2/5 bg-lime p-12 lg:p-16 flex flex-col justify-center">
+                    <div class="flex items-center gap-2 bg-charcoal/10 text-charcoal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 w-max">New Project</div>
+                    <h2 class="text-charcoal text-3xl lg:text-4xl font-extrabold leading-tight mb-4">Let's Build Something Remarkable</h2>
+                    <p class="text-charcoal/70 leading-relaxed mb-10">Tell us what you're working on. We'll reply within 24 hours with a tailored creative proposal.</p>
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-envelope text-xl mt-1 text-charcoal/50"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-charcoal/50 mb-1">Email</h5><span class="font-bold text-charcoal">studio@nexai.io</span></div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-phone-alt text-xl mt-1 text-charcoal/50"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-charcoal/50 mb-1">Phone</h5><span class="font-bold text-charcoal">+1 (800) 555-STDO</span></div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-10">
+                        <i class="fas fa-map-marker-alt text-xl mt-1 text-charcoal/50"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-charcoal/50 mb-1">Studio</h5><span class="font-bold text-charcoal">Brooklyn, New York</span></div>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-11 h-11 border border-charcoal/20 rounded-full flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-lime transition"><i class="fab fa-twitter text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-charcoal/20 rounded-full flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-lime transition"><i class="fab fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-charcoal/20 rounded-full flex items-center justify-center text-charcoal hover:bg-charcoal hover:text-lime transition"><i class="fab fa-dribbble text-sm"></i></a>
+                    </div>
+                </div>
+                <!-- Right Form -->
+                <div class="w-full lg:w-3/5 bg-charcoalCard p-12 lg:p-16">
+                    <form id="contact-form" class="flex flex-col gap-7" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">First Name</label>
+                                <input type="text" id="fname" name="fname" required placeholder="Jane"
+                                    class="bg-charcoal border border-white/10 p-4 rounded-xl text-white placeholder-stone-700 focus:outline-none focus:border-lime transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">First name is required</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">Last Name</label>
+                                <input type="text" id="lname" name="lname" required placeholder="Doe"
+                                    class="bg-charcoal border border-white/10 p-4 rounded-xl text-white placeholder-stone-700 focus:outline-none focus:border-lime transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Last name is required</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="jane@studio.com"
+                                class="bg-charcoal border border-white/10 p-4 rounded-xl text-white placeholder-stone-700 focus:outline-none focus:border-lime transition text-sm">
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please enter a valid email</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">Phone Number</label>
+                            <div class="flex gap-3">
+                                <select id="country-code" class="bg-charcoal border border-white/10 p-4 rounded-xl text-white focus:outline-none focus:border-lime transition w-28 appearance-none cursor-pointer text-sm">
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" required placeholder="555 000-0000"
+                                    class="bg-charcoal border border-white/10 p-4 rounded-xl text-white placeholder-stone-700 focus:outline-none focus:border-lime transition flex-1 text-sm">
+                            </div>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please enter a valid phone number</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">Project Type</label>
+                            <select id="subject" name="subject" required class="bg-charcoal border border-white/10 p-4 rounded-xl text-white focus:outline-none focus:border-lime transition appearance-none cursor-pointer text-sm">
+                                <option value="">Select Service</option>
+                                <option value="brand">Brand Identity</option>
+                                <option value="web">UI/UX & Web Design</option>
+                                <option value="campaign">Campaign Creative</option>
+                                <option value="motion">Motion & Animation</option>
+                                <option value="product">Product & Packaging</option>
+                            </select>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Please select a project type</span>
+                        </div>
+                        <div class="flex flex-col gap-2 mb-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-500">Project Brief</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us about your project and vision..."
+                                class="bg-charcoal border border-white/10 p-4 rounded-xl text-white placeholder-stone-700 focus:outline-none focus:border-lime transition resize-none text-sm"></textarea>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-400 hidden">Message cannot be empty</span>
+                        </div>
+                        <div id="form-status" class="hidden"></div>
+                        <button type="submit" class="w-full bg-lime hover:bg-limeHover text-charcoal font-black py-5 rounded-xl transition uppercase tracking-widest text-xs">
+                            Send Brief <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5">
+        <div class="bg-charcoalLight pt-20 pb-12">
+            <div class="w-full max-w-[1400px] mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 reveal-hidden">
+                    <div class="lg:col-span-4">
+                        <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight mb-6 inline-block">Nex<span class="text-lime">AI</span></a>
+                        <p class="text-stone-500 text-sm pr-10 leading-relaxed mb-8">A Brooklyn-based creative studio crafting brand identities, digital products, and campaign creatives that convert.</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-lime hover:text-charcoal hover:border-lime transition"><i class="fab fa-twitter text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-lime hover:text-charcoal hover:border-lime transition"><i class="fab fa-instagram text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-lime hover:text-charcoal hover:border-lime transition"><i class="fab fa-dribbble text-sm"></i></a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Studio</h4>
+                        <ul class="flex flex-col gap-4 text-stone-500 text-sm">
+                            <li><a href="about.html" class="hover:text-lime transition">About Us</a></li>
+                            <li><a href="#work" class="hover:text-lime transition">Our Work</a></li>
+                            <li><a href="#services" class="hover:text-lime transition">Services</a></li>
+                            <li><a href="#contact" class="hover:text-lime transition">Start a Project</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Support</h4>
+                        <ul class="flex flex-col gap-4 text-stone-500 text-sm">
+                            <li><a href="contact.html" class="hover:text-lime transition">Help Center</a></li>
+                            <li><a href="#faq" class="hover:text-lime transition">FAQ's</a></li>
+                            <li><a href="contact.html" class="hover:text-lime transition">Partnerships</a></li>
+                            <li><a href="#" class="hover:text-lime transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-4 lg:pl-6">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Newsletter</h4>
+                        <p class="mb-5 text-stone-500 text-sm">Studio insights, design trends, and creative inspiration — monthly.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="bg-charcoal border border-white/10 border-r-0 py-4 px-5 outline-none rounded-l-xl focus:border-lime w-full text-white placeholder-stone-700 transition text-sm">
+                            <button class="bg-lime hover:bg-limeHover text-charcoal px-6 rounded-r-xl transition font-bold"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-white/5 pt-10 text-center text-[10px] font-black uppercase tracking-widest text-stone-700">
+                    <p>&copy; 2026 NexAI Creative Studio. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+        btn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            menu.classList.toggle('opacity-0', !menuOpen);
+            menu.classList.toggle('-translate-y-4', !menuOpen);
+            menu.classList.toggle('pointer-events-none', !menuOpen);
+            btn.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        menu.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            menuOpen = false;
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            btn.innerHTML = '<i class="fas fa-bars"></i>';
+        }));
+
+        // Lenis
+        const lenis = new Lenis({ lerp: 0.08, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Reveal
+        const ro = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('reveal-visible'); ro.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-hidden').forEach(el => ro.observe(el));
+
+        // Counters
+        const co = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target, target = +el.dataset.target;
+                    let count = 0; const step = Math.ceil(target / 60);
+                    const iv = setInterval(() => { count = Math.min(count + step, target); el.textContent = count; if (count >= target) clearInterval(iv); }, 20);
+                    co.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => co.observe(el));
+
+        // Portfolio filter with stagger animation
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.portfolio-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                let visibleIndex = 0;
+                items.forEach(item => {
+                    const match = filter === 'all' || item.dataset.category === filter;
+                    if (!match) {
+                        item.style.display = 'none';
+                        item.classList.remove('card-animate');
+                    } else {
+                        item.style.display = '';
+                        // Restart animation with stagger
+                        item.classList.remove('card-animate');
+                        const delay = visibleIndex * 80;
+                        setTimeout(() => {
+                            item.classList.add('card-animate');
+                        }, delay);
+                        visibleIndex++;
+                    }
+                });
+            });
+        });
+
+        // Testimonial slider
+        let slide = 0;
+        const track = document.getElementById('testimonial-track');
+        const dots = document.querySelectorAll('.testi-dot');
+        function goToSlide(i) {
+            slide = i;
+            track.style.transform = `translateX(-${slide * 100}%)`;
+            dots.forEach((d, idx) => {
+                d.classList.toggle('w-6', idx === slide); d.classList.toggle('bg-lime', idx === slide);
+                d.classList.toggle('w-2', idx !== slide); d.classList.toggle('bg-white/20', idx !== slide);
+            });
+        }
+        dots.forEach((d, i) => d.addEventListener('click', () => goToSlide(i)));
+        setInterval(() => goToSlide((slide + 1) % dots.length), 5000);
+
+        // Contact form
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
+                const status = document.getElementById('form-status');
+                inputs.forEach(input => {
+                    const errorMsg = input.closest('.flex-col').querySelector('.error-msg');
+                    let isInputValid = true;
+                    if (!input.value.trim()) { isInputValid = false; }
+                    else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) { isInputValid = false; }
+                    else if (input.id === 'phone' && !/^[0-9\s\-]{7,15}$/.test(input.value)) { isInputValid = false; }
+                    if (!isInputValid) {
+                        input.classList.add('border-red-500'); input.classList.remove('border-white/10');
+                        if (errorMsg) errorMsg.classList.remove('hidden'); isValid = false;
+                    } else {
+                        input.classList.remove('border-red-500'); input.classList.add('border-white/10');
+                        if (errorMsg) errorMsg.classList.add('hidden');
+                    }
+                });
+                if (isValid) {
+                    status.classList.remove('hidden');
+                    status.innerHTML = '<p class="text-lime text-xs font-black uppercase tracking-widest p-4 rounded-xl bg-lime/10 border border-lime/20">✓ Brief received! We\'ll reply within 24 hours.</p>';
+                    contactForm.reset();
+                    setTimeout(() => status.classList.add('hidden'), 5000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

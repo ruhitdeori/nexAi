@@ -1,0 +1,40 @@
+.about {
+    &-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+    }
+
+    &-image {
+        border-radius: var(--border-radius-lg);
+        width: 100%;
+
+        &-wrapper {
+            position: relative;
+        }
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 20px;
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--accent-neon);
+            background: rgba(20, 184, 166, 0.1);
+            padding: 12px;
+            border-radius: var(--border-radius-sm);
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}

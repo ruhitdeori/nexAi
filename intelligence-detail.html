@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Intelligence: 2027 Enterprise AI Readiness Report</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#f1f5f9',
+                        bgCard: '#ffffff',
+                        bgCardHover: '#e2e8f0',
+                        accentTeal: '#0f172a',
+                        accentTealHover: '#1e293b',
+                        borderColor: '#232830'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Section Reveal Animations */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Scroll Fix for Lenis */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-hidden {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-bgMain text-gray-600 font-sans leading-relaxed overflow-x-hidden pt-20">
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 py-4 lg:py-4 bg-bgCard/95 backdrop-blur-md border-b border-gray-200 shadow-md transition-all duration-300"
+        id="header">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index-corporate.html" class="text-gray-900 text-2xl font-black tracking-tight uppercase">NexAI<span
+                    class="text-gray-400">.</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="index-corporate.html#home"
+                            class="text-gray-900 font-black text-[10px] uppercase tracking-widest transition hover:text-gray-400">Home</a>
+                    </li>
+                    <li><a href="index-corporate.html#about"
+                            class="text-gray-900 font-black text-[10px] uppercase tracking-widest transition hover:text-gray-400">Strategy</a>
+                    </li>
+                    <li><a href="index-corporate.html#services"
+                            class="text-gray-900 font-black text-[10px] uppercase tracking-widest transition hover:text-gray-400">Solutions</a>
+                    </li>
+                    <li><a href="index-corporate.html#portfolio"
+                            class="text-gray-900 font-black text-[10px] uppercase tracking-widest transition hover:text-gray-400">Impact</a>
+                    </li>
+                    <li><a href="index-corporate.html#blog"
+                            class="text-gray-900 font-black text-[10px] uppercase tracking-widest transition hover:text-gray-400">Intelligence</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="index-corporate.html#contact"
+                    class="hidden lg:inline-flex items-center justify-center px-8 py-3.5 rounded-full font-black text-[10px] uppercase tracking-widest text-white bg-gray-900 hover:bg-gray-800 transition-all shadow-xl">Initiate
+                    Consultation</a>
+                <button id="mobile-menu-btn"
+                    class="lg:hidden text-gray-900 text-2xl transition-transform duration-300"><i
+                        class="fas fa-bars"></i></button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu"
+            class="lg:hidden absolute top-[100%] left-0 w-full h-[100vh] bg-white border-t border-gray-100 flex flex-col items-center pt-20 gap-10 font-bold opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 shadow-2xl overflow-y-auto pb-40">
+            <a href="index-corporate.html#home"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs hover:text-gray-400">Home</a>
+            <a href="index-corporate.html#about"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs hover:text-gray-400">Strategy</a>
+            <a href="index-corporate.html#services"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs hover:text-gray-400">Solutions</a>
+            <a href="index-corporate.html#portfolio"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs hover:text-gray-400">Impact</a>
+            <a href="index-corporate.html#blog"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs hover:text-gray-400">Intelligence</a>
+            <a href="index-corporate.html#contact"
+                class="mobile-link text-gray-900 uppercase tracking-widest text-xs font-black bg-gray-900 text-white px-8 py-4 rounded-full mt-6">Contact
+                Us</a>
+        </div>
+    </header>
+
+    <!-- Intelligence Hero -->
+    <section class="py-24 bg-white border-b border-gray-100 relative overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+        <div class="w-full max-w-[1320px] mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center text-center">
+                <div class="flex items-center gap-3 text-[10px] font-black tracking-[0.3em] uppercase mb-10 text-gray-400">
+                    <a href="index-corporate.html" class="hover:text-gray-900 transition">NexAI</a>
+                    <span class="opacity-30"><i class="fas fa-chevron-right text-[8px]"></i></span>
+                    <a href="index-corporate.html#blog" class="hover:text-gray-900 transition">Intelligence</a>
+                    <span class="opacity-30"><i class="fas fa-chevron-right text-[8px]"></i></span>
+                    <span class="text-gray-900">2027 AI Readiness</span>
+                </div>
+
+                <div
+                    class="inline-flex items-center gap-2 bg-gray-900 text-white px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-10 shadow-xl">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> White Paper | Q3 2026
+                </div>
+
+                <h1 class="text-gray-900 text-4xl md:text-6xl lg:text-7xl font-black leading-[1.1] mb-12 tracking-tight max-w-[1000px]">
+                    The 2027 Enterprise <span class="text-gray-400">AI Readiness</span> Report: Scaling Beyond Prototypes.
+                </h1>
+
+                <div class="flex flex-wrap justify-center gap-8 text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                    <div class="flex items-center gap-2">
+                        <i class="far fa-calendar-alt text-gray-900"></i>
+                        <span>Published: Oct 2026</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="far fa-clock text-gray-900"></i>
+                        <span>12 Min Read</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-tag text-gray-900"></i>
+                        <span>Strategy & Ops</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="py-24">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+                
+                <!-- Sidebar -->
+                <aside class="lg:col-span-4 order-2 lg:order-1">
+                    <div class="space-y-12 sticky top-32">
+                        <!-- Download CTA -->
+                        <div class="bg-gray-900 rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden">
+                            <i class="fas fa-file-pdf text-8xl text-white/5 absolute -top-4 -right-4"></i>
+                            <h4 class="text-2xl font-black mb-4 tracking-tight relative z-10">Full Report PDF</h4>
+                            <p class="text-gray-400 text-sm mb-8 font-medium leading-relaxed relative z-10">Get the 45-page deep dive with all data sets and strategic frameworks.</p>
+                            <a href="#" class="inline-flex items-center justify-center w-full py-4 bg-white text-gray-900 rounded-full font-black text-xs uppercase tracking-widest hover:bg-gray-100 transition shadow-xl group border-none">
+                                Download Now <i class="fas fa-download ml-2 text-[10px] group-hover:translate-y-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+
+                        <!-- Related Intelligence -->
+                        <div class="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm">
+                            <h5 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-8">Related Analysis</h5>
+                            <div class="space-y-8">
+                                <a href="intelligence-detail.html" class="group block">
+                                    <h6 class="text-gray-900 font-black text-sm mb-2 group-hover:text-gray-500 transition-colors tracking-tight">Architecting Resilience: Cybersecurity for Global Banking.</h6>
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Sep 2026</span>
+                                </a>
+                                <div class="h-px bg-gray-100"></div>
+                                <a href="intelligence-detail.html" class="group block">
+                                    <h6 class="text-gray-900 font-black text-sm mb-2 group-hover:text-gray-500 transition-colors tracking-tight">Cloud Consolidation: Optimizing Infrastructure Costs.</h6>
+                                    <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Aug 2026</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Experts -->
+                        <div class="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm">
+                            <h5 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-8">Lead Strategists</h5>
+                            <div class="flex items-center gap-4">
+                                <img src="https://i.pravatar.cc/100?u=1" class="w-12 h-12 rounded-full object-cover">
+                                <div>
+                                    <p class="text-gray-900 font-black text-sm">David Miller</p>
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Chief Strategy Officer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Article Body -->
+                <div class="lg:col-span-8 order-1 lg:order-2 space-y-16">
+                    
+                    <!-- Intro Paragraph -->
+                    <div class="reveal-hidden">
+                        <p class="text-2xl md:text-3xl font-black text-gray-900 leading-tight tracking-tight">
+                            As we move into 2027, the enterprise landscape has shifted from AI experimentation to full-scale cognitive integration.
+                        </p>
+                    </div>
+
+                    <!-- Core Content -->
+                    <div class="reveal-hidden space-y-8">
+                        <div class="prose prose-lg max-w-none text-gray-600 font-medium leading-relaxed space-y-8">
+                            <p>
+                                The transition from localized prototypes to global enterprise production is the primary 
+                                challenge for Q3/Q4 2026. Forward-thinking organizations are no longer asking if AI 
+                                can provide value, but rather how to architect the governance and infrastructure 
+                                required to sustain value at scale.
+                            </p>
+                            
+                            <h2 class="text-3xl font-black text-gray-900 tracking-tight pt-4">The Scalability Bottleneck</h2>
+                            <p>
+                                Data from over 200 global enterprises indicates that while 85% have initiated AI projects, 
+                                only 12% have achieved true enterprise-wide deployment. The bottleneck is rarely the 
+                                technology itself, but rather the legacy data silos and lack of unified orchestration 
+                                layers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Data Block -->
+                    <div class="reveal-hidden">
+                        <div class="bg-white p-12 rounded-[3rem] border border-gray-100 shadow-xl overflow-hidden relative">
+                            <div class="flex flex-col md:flex-row items-center gap-12">
+                                <div class="flex-1">
+                                    <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Market Sentiment</h4>
+                                    <h3 class="text-3xl font-black text-gray-900 mb-6 tracking-tight">74% of CIOs Rank Data Integration as the Top Priority.</h3>
+                                    <p class="text-sm font-medium mb-8">The shift towards 'Data-First' architecture is now the standard for Fortune 500 engineering roadmaps.</p>
+                                    <div class="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-gray-900 w-[74%] rounded-full"></div>
+                                    </div>
+                                </div>
+                                <div class="w-full md:w-48 h-48 bg-gray-900 rounded-3xl flex items-center justify-center text-white shrink-0">
+                                    <i class="fas fa-chart-pie text-6xl opacity-20"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Insights List -->
+                    <div class="reveal-hidden space-y-8">
+                        <h3 class="text-2xl font-black text-gray-900 tracking-tight">Strategic Takeaways</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="flex gap-4 p-8 bg-gray-50 rounded-3xl border border-gray-100">
+                                <div class="text-xl font-black text-gray-900">01.</div>
+                                <div>
+                                    <h5 class="font-black text-gray-900 mb-2 uppercase tracking-tight text-sm">Governance Layers</h5>
+                                    <p class="text-xs font-medium">Implement automated compliance and ethics guards at the API boundary level.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-8 bg-gray-50 rounded-3xl border border-gray-100">
+                                <div class="text-xl font-black text-gray-900">02.</div>
+                                <div>
+                                    <h5 class="font-black text-gray-900 mb-2 uppercase tracking-tight text-sm">Orchestration</h5>
+                                    <p class="text-xs font-medium">Move beyond single models to multi-agent ecosystems that collaborate via unified logic.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quote Block -->
+                    <div class="reveal-hidden">
+                        <blockquote class="border-l-4 border-gray-900 pl-8 my-10 relative">
+                            <i class="fas fa-quote-left text-4xl text-gray-100 absolute -left-2 -top-4 -z-10"></i>
+                            <p class="text-xl md:text-2xl font-black text-gray-900 italic leading-relaxed">
+                                "The agencies that excel in 2027 will not be those that build the best models, 
+                                but those that build the most resilient integration frameworks."
+                            </p>
+                        </blockquote>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Read Next Intelligence -->
+    <section class="py-24 bg-white border-t border-gray-100">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex items-center justify-between mb-16">
+                <h2 class="text-3xl lg:text-4xl text-gray-900 font-black tracking-tight">Strategic <span class="text-gray-400">Roadmaps.</span></h2>
+                <a href="index-corporate.html#blog" class="text-gray-900 font-black text-xs uppercase tracking-widest hover:text-gray-500 transition-colors">
+                    Intelligence Library <i class="fas fa-arrow-right ml-2 text-[10px]"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Related 1 -->
+                <a href="intelligence-detail.html" class="group block cursor-pointer reveal-hidden">
+                    <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <h4 class="text-xl font-black text-gray-900 mb-3 group-hover:text-gray-500 transition-colors tracking-tight">Architecting Resilience: Cybersecurity Protocols for Banking.</h4>
+                    <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest">Read Analysis</span>
+                </a>
+                <!-- Related 2 -->
+                <a href="intelligence-detail.html" class="group block cursor-pointer reveal-hidden">
+                    <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                    </div>
+                    <h4 class="text-xl font-black text-gray-900 mb-3 group-hover:text-gray-500 transition-colors tracking-tight">Cloud Consolidation: Optimizing Infrastructure Costs in H2.</h4>
+                    <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest">View Roadmap</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-bgMain pt-24">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            
+            <!-- CTA Box -->
+            <div class="bg-gray-900 rounded-[3rem] p-12 md:p-20 flex flex-col md:flex-row justify-between items-center text-left gap-10 reveal-hidden shadow-[0_50px_100px_rgba(0,0,0,0.3)] mb-24">
+                <div class="max-w-[800px]">
+                    <h2 class="text-white text-3xl lg:text-5xl font-black mb-6 leading-tight">Access premium <br><span class="text-gray-400">strategic insights.</span></h2>
+                    <p class="text-white/80 font-medium text-lg lg:text-xl">Join 2,500+ enterprise leaders receiving our monthly white papers.</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" placeholder="Corporate email" class="bg-white/10 border border-white/20 py-5 px-8 outline-none rounded-full focus:border-white w-full sm:w-80 text-white transition font-bold text-sm">
+                        <button class="bg-white text-gray-900 px-10 py-5 rounded-full font-black text-[10px] uppercase tracking-widest hover:bg-gray-100 transition shadow-xl">
+                            Join Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 py-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 mb-20">
+                    <div class="lg:col-span-4">
+                        <a href="index-corporate.html" class="text-gray-900 text-2xl font-black tracking-tight mb-8 inline-block uppercase">Nex<span class="text-gray-400">AI</span></a>
+                        <p class="text-gray-500 font-bold text-sm pr-10 leading-relaxed mb-10">Architecting global stability through high-precision engineering and strategic foresight.</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 border border-gray-200 rounded-full flex items-center justify-center text-gray-900 hover:bg-gray-900 hover:text-white transition shadow-lg"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-12 h-12 border border-gray-200 rounded-full flex items-center justify-center text-gray-900 hover:bg-gray-900 hover:text-white transition shadow-lg"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="w-12 h-12 border border-gray-200 rounded-full flex items-center justify-center text-gray-900 hover:bg-gray-900 hover:text-white transition shadow-lg"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-gray-900 font-black text-xs uppercase tracking-widest mb-8">Solutions</h4>
+                        <ul class="flex flex-col gap-4 text-gray-500 font-bold text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">Cloud Systems</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Enterprise AI</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Cybersecurity</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-gray-900 font-black text-xs uppercase tracking-widest mb-8">Company</h4>
+                        <ul class="flex flex-col gap-4 text-gray-500 font-bold text-sm">
+                            <li><a href="#" class="hover:text-gray-900 transition">Our Strategy</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Impact Hub</a></li>
+                            <li><a href="#" class="hover:text-gray-900 transition">Operations</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-4 lg:pl-6">
+                        <h4 class="text-gray-900 font-black text-xs uppercase tracking-widest mb-8">Intelligence</h4>
+                        <p class="mb-5 text-gray-500 font-bold text-sm">Access the latest strategic insights and operational updates.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Corporate email" class="bg-white border border-gray-200 border-r-0 py-4 px-6 outline-none rounded-l-2xl focus:border-gray-900 w-full text-gray-900 transition font-bold text-sm">
+                            <button class="bg-gray-900 text-white px-8 rounded-r-2xl hover:bg-black transition shadow-lg"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-200 pt-10 text-center text-[10px] font-black uppercase tracking-widest text-gray-400">
+                    <p>&copy; 2026 NexAI Global Operations. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Scroll to Top --
+            const scrollToTopBtn = document.createElement('button');
+            scrollToTopBtn.className = 'fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 z-[100] hover:-translate-y-1 hover:bg-black';
+            scrollToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            document.body.appendChild(scrollToTopBtn);
+
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.pageYOffset > 100) {
+                    header.classList.add('py-2', 'bg-bgCard/98');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('py-2', 'bg-bgCard/98');
+                    header.classList.add('py-4');
+                }
+
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0);
+            });
+
+            // -- Lenis Initialization --
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // -- Reveal Observer --
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { 
+                threshold: 0,
+                rootMargin: '0px 0px 50px 0px' 
+            });
+
+            document.querySelectorAll('.reveal-hidden').forEach(el => {
+                revealObserver.observe(el);
+            });
+            
+            document.querySelectorAll('section, main > div > div > div, .prose > *, blockquote').forEach(el => {
+                el.classList.add('reveal-hidden');
+                revealObserver.observe(el);
+            });
+
+            // -- Mobile Menu Toggle Logic --
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        // Open Menu
+                        mobileMenu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        mobileBtn.classList.add('rotate-90');
+                        document.body.classList.add('overflow-hidden');
+                    } else {
+                        // Close Menu
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    }
+                });
+
+                // Close menu when clicking a mobile link
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        isMenuOpen = false;
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

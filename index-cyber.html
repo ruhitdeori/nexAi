@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - CYBER</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#020617',
+                        bgCard: '#0f172a',
+                        bgCardHover: '#1e293b',
+                        accentTeal: '#22c55e',
+                        accentTealHover: '#16a34a',
+                        borderColor: '#232830'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(0, 229, 163, 0.1), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-card>* {
+            position: relative;
+            z-index: 10;
+        }
+
+        .typewriter-cursor {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Section Reveal Animations */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Scroll Fix for Lenis */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(1000%);
+            }
+        }
+
+        @keyframes progress {
+
+            0%,
+            100% {
+                transform: translateX(-100%);
+            }
+
+            50% {
+                transform: translateX(0);
+            }
+        }
+
+        .glitch-hover:hover {
+            animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+
+        @keyframes glitch-skew {
+            0% {
+                transform: skew(0deg);
+            }
+
+            20% {
+                transform: skew(3deg);
+            }
+
+            40% {
+                transform: skew(-3deg);
+            }
+
+            60% {
+                transform: skew(1deg);
+            }
+
+            80% {
+                transform: skew(-1deg);
+            }
+
+            100% {
+                transform: skew(0deg);
+            }
+        }
+
+        @keyframes scan-h {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(1000%);
+            }
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+
+<body class="bg-bgMain text-gray-400 font-sans leading-relaxed overflow-x-hidden">
+
+    <!-- Parallax Background Shapes -->
+    <div class="parallax-shape fixed top-[15%] left-[-5%] w-[400px] h-[400px] bg-accentTeal/5 rounded-full blur-[120px] pointer-events-none z-[-1]"
+        data-speed="0.05"></div>
+    <div class="parallax-shape fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-accentTeal/10 rounded-full blur-[150px] pointer-events-none z-[-1]"
+        data-speed="0.1"></div>
+    <div class="parallax-shape fixed bottom-[10%] left-[10%] w-[300px] h-[300px] bg-accentTeal/5 rounded-full blur-[100px] pointer-events-none z-[-1]"
+        data-speed="0.08"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 py-4 lg:py-4 bg-bgCard/95 backdrop-blur-md border-b border-borderColor shadow-md transition-all duration-300"
+        id="header">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight">NexAI<span
+                    class="text-accentTeal">.</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8 nav-links">
+                    <li><a href="#home"
+                            class="nav-link text-accentTeal font-medium transition hover:text-accentTeal active-link"
+                            data-section="home">Home</a></li>
+                    <li><a href="#about" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="about">About
+                            Us</a></li>
+                    <li><a href="#services" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="services">Services</a></li>
+                    <li><a href="#portfolio" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="portfolio">Portfolio</a></li>
+                    <li><a href="#blog" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="blog">Blog</a></li>
+                    <li><a href="#contact" class="nav-link text-white font-medium transition hover:text-accentTeal"
+                            data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html"
+                    class="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300">Get
+                    a Quote</a>
+                <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl transition-transform duration-300"><i
+                        class="fas fa-bars"></i></button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu"
+            class="lg:hidden absolute top-[100%] left-0 w-full h-[100vh] bg-bgCard/95 border-t border-borderColor backdrop-blur-xl flex flex-col items-center pt-16 gap-8 font-semibold opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 shadow-2xl overflow-y-auto pb-40">
+            <a href="index.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Home</a>
+            <a href="about.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">About Us</a>
+            <a href="#services"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Services</a>
+            <a href="#portfolio"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Portfolio</a>
+            <a href="blog-single.html"
+                class="mobile-link text-white hover:text-accentTeal transition text-2xl tracking-wide">Blog</a>
+            <a href="contact.html"
+                class="mobile-link text-accentTeal hover:text-white transition text-2xl tracking-wide mt-4">Contact
+                Us</a>
+        </div>
+    </header>
+
+    <!-- Cyber Hero: The Command Center -->
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-24 relative overflow-hidden bg-black" id="home">
+        <!-- Background Image Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80"
+                class="w-full h-full object-cover opacity-40 grayscale-[0.5] hero-parallax">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-black/90"></div>
+            <!-- Subtle Grid Pattern -->
+            <div class="absolute inset-0 opacity-[0.05] pointer-events-none"
+                style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 30px 30px;">
+            </div>
+        </div>
+
+        <div class="w-full max-w-[1320px] mx-auto px-6 relative z-10">
+            <div class="flex flex-col items-center text-center">
+                <!-- System Status Badge -->
+                <div class="reveal-hidden">
+                    <div
+                        class="inline-flex items-center gap-3 bg-accentTeal/10 text-accentTeal px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.3em] mb-10 border border-accentTeal/30 shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentTeal opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-accentTeal"></span>
+                        </span>
+                        System Status: Operational // Level 01 Secure
+                    </div>
+                </div>
+
+                <h1
+                    class="text-white text-4xl md:text-7xl lg:text-[6rem] font-black leading-[1] mb-8 tracking-tighter uppercase reveal-hidden">
+                    Defending the <br>
+                    <span
+                        class="text-accentTeal overflow-hidden inline-block border-r-4 border-accentTeal animate-pulse pr-4">Global
+                        Matrix.</span>
+                </h1>
+
+                <p
+                    class="text-gray-400 text-lg md:text-xl max-w-[800px] mb-12 font-medium leading-relaxed reveal-hidden">
+                    Neural-link fortification and autonomous threat mitigation. We architect
+                    <span class="text-white">impenetrable digital bastions</span> for the world's most critical
+                    infrastructures.
+                </p>
+
+                <!-- Tactical CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-24 reveal-hidden">
+                    <a href="contact.html"
+                        class="group relative inline-flex items-center justify-center px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest text-black bg-accentTeal overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                        <span class="relative z-10">Initiate Protocol</span>
+                        <div
+                            class="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        </div>
+                    </a>
+                    <a href="#about"
+                        class="inline-flex items-center justify-center px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest text-white border-2 border-accentTeal/20 hover:border-accentTeal transition-all">
+                        Operational Briefing <i class="fas fa-terminal ml-3 text-[10px] opacity-50"></i>
+                    </a>
+                </div>
+
+                <!-- Dashboard Metrics Mini-Grid -->
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-16 border-t border-white/5 w-full max-w-[1100px] reveal-hidden">
+                    <div
+                        class="text-left p-6 md:p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-colors group">
+                        <div
+                            class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
+                            Uptime Tracking</div>
+                        <div class="text-white text-3xl font-black">99.999%</div>
+                    </div>
+                    <div
+                        class="text-left p-6 md:p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-colors group">
+                        <div
+                            class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
+                            Mitigation Speed</div>
+                        <div class="text-white text-3xl font-black">2.4ms</div>
+                    </div>
+                    <div
+                        class="text-left p-6 md:p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-colors group">
+                        <div
+                            class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
+                            Secured Assets</div>
+                        <div class="text-white text-3xl font-black">$400B+</div>
+                    </div>
+                    <div
+                        class="text-left p-6 md:p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-colors group">
+                        <div
+                            class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
+                            Security Rating</div>
+                        <div class="text-white text-3xl font-black">AAA+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Pulse: New Section -->
+    <section class="py-16 md:py-20 bg-[#060a14] border-y border-white/5 relative overflow-hidden">
+        <!-- Scanning Line -->
+        <div
+            class="absolute inset-0 bg-gradient-to-b from-transparent via-accentTeal/5 to-transparent h-20 w-full animate-[scan_4s_linear_infinite]">
+        </div>
+
+        <div class="w-full max-w-[1320px] mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-5 reveal-hidden">
+                    <div
+                        class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                        Threat Pulse
+                    </div>
+                    <h2 class="text-white text-4xl lg:text-5xl font-black mb-8 leading-tight tracking-tight uppercase">
+                        Real-Time <br> <span class="text-accentTeal">Global Integrity</span> MONITOR.
+                    </h2>
+                    <p class="text-gray-400 text-lg font-medium leading-relaxed mb-10">
+                        Our autonomous AI clusters intercept over 10 million threats daily.
+                        We provide the world's fastest mitigation response for enterprise networks.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-6 group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-accentTeal text-xl group-hover:bg-accentTeal/20 transition-colors">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-black uppercase tracking-widest text-xs mb-1">Active Shields
+                                </h4>
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">48 Regions
+                                    Under Protection</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-6 group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-accentTeal text-xl group-hover:bg-accentTeal/20 transition-colors">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-black uppercase tracking-widest text-xs mb-1">Neural
+                                    Intercept</h4>
+                                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Autonomous
+                                    Patching Deployment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Console Display -->
+                <div class="lg:col-span-7 reveal-hidden">
+                    <div class="bg-black rounded-3xl p-8 border border-white/10 shadow-2xl relative">
+                        <div class="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                                    <div class="w-2.5 h-2.5 rounded-full bg-accentTeal/50"></div>
+                                </div>
+                                <span
+                                    class="text-white/30 font-black text-[10px] uppercase tracking-widest ml-4">nexai_console://v4.0.2</span>
+                            </div>
+                            <span
+                                class="text-accentTeal font-black text-[10px] uppercase tracking-widest animate-pulse">Running
+                                Scan...</span>
+                        </div>
+
+                        <div class="space-y-4 font-mono text-[11px]">
+                            <div class="flex gap-4">
+                                <span class="text-accentTeal">[15:07:12]</span>
+                                <span class="text-white/60">INTELLIGENCE_INIT: Establishing secure tunnel...</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-accentTeal">[15:07:13]</span>
+                                <span class="text-white/60">SHOR_ALGO: Quantum resistance keys generated.</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-red-500">[15:07:15]</span>
+                                <span class="text-white">BREACH_ATTEMPT_DETECTED: Region [EMEA_SOUTH]</span>
+                            </div>
+                            <div class="flex gap-4 translate-x-4">
+                                <span class="text-accentTeal">>></span>
+                                <span class="text-accentTeal">ACTION: Deploying Autonomous Counter-Protocol Alpha</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <span class="text-accentTeal">[15:07:18]</span>
+                                <span class="text-white/60">THREAT_MITIGATED: Integrity 100% restored.</span>
+                            </div>
+                            <div class="pt-6 mt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex flex-col gap-1">
+                                    <div class="h-1.5 w-48 bg-white/5 rounded-full overflow-hidden">
+                                        <div
+                                            class="h-full bg-accentTeal w-[85%] animate-[progress_3s_ease-in-out_infinite]">
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] text-white/20 uppercase font-black">Network Optimization
+                                        Progress</span>
+                                </div>
+                                <span class="text-white text-lg font-black tracking-widest">85.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Ecosystem (About) -->
+    <section class="py-16 md:py-20 bg-black relative overflow-hidden" id="about">
+        <!-- Abstract Hex Grid -->
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-[0.02] pointer-events-none">
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-accentTeal">
+                <pattern id="hexagons" width="10" height="17.32" patternUnits="userSpaceOnUse"
+                    patternTransform="scale(2)">
+                    <path d="M5 0 L10 2.89 L10 8.66 L5 11.55 L0 8.66 L0 2.89 Z" fill="none" stroke="currentColor"
+                        stroke-width="0.1" />
+                </pattern>
+                <rect width="100" height="100" fill="url(#hexagons)" />
+            </svg>
+        </div>
+
+        <div class="w-full max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <!-- Left: High-Tech Graphic -->
+            <div class="relative reveal-hidden">
+                <div class="absolute -inset-4 bg-accentTeal/20 blur-3xl rounded-full opacity-20 animate-pulse"></div>
+                <!-- Responsive rounding: rounded-2xl for mobile, rounded-[3rem] for desktop -->
+                <div
+                    class="relative bg-black rounded-2xl md:rounded-[3rem] p-4 border border-white/10 shadow-2xl overflow-hidden aspect-square">
+                    <img src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=1000&q=80"
+                        class="absolute inset-0 w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 opacity-20"
+                        style="background-image: radial-gradient(#22c55e 1px, transparent 1px); background-size: 20px 20px;">
+                    </div>
+                    <div class="relative h-full flex flex-col items-center justify-center">
+                        <div
+                            class="w-32 h-32 md:w-64 md:h-64 rounded-full border-4 border-dashed border-accentTeal/30 animate-[spin_20s_linear_infinite] flex items-center justify-center">
+                            <div
+                                class="w-24 h-24 md:w-48 md:h-48 rounded-full border-2 border-accentTeal flex items-center justify-center shadow-[0_0_50px_rgba(34,197,94,0.4)] bg-black/40 backdrop-blur-sm">
+                                <i class="fas fa-fingerprint text-4xl md:text-7xl text-accentTeal"></i>
+                            </div>
+                        </div>
+                        <div class="mt-6 md:mt-10 text-center">
+                            <h3 class="text-white font-black text-xl md:text-2xl uppercase tracking-[0.2em] mb-2">Neural
+                                Fortified</h3>
+                            <p class="text-[8px] md:text-[10px] text-accentTeal font-black uppercase tracking-widest">
+                                Biometric Integrity Verified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Strategy Content -->
+            <div class="reveal-hidden">
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                    Security Ecosystem
+                </div>
+                <h2 class="text-white text-4xl lg:text-6xl font-black mb-8 leading-tight tracking-tight uppercase">
+                    Architecting <br> <span class="text-accentTeal">Zero-Trust</span> SANCTUARIES.
+                </h2>
+                <p class="text-gray-400 text-lg font-medium leading-relaxed mb-10">
+                    We don't just build walls; we engineer intelligent environments that predict
+                    and neutralize threats before they materialize. Our strategy is built on
+                    <span class="text-white">mathematical certainty</span> and absolute operational resilience.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accentTeal"></div>
+                            <span class="text-white text-xs font-black uppercase tracking-widest">End-to-End
+                                Encryption</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accentTeal"></div>
+                            <span class="text-white text-xs font-black uppercase tracking-widest">Quantum-Safe
+                                Protocols</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accentTeal"></div>
+                            <span class="text-white text-xs font-black uppercase tracking-widest">Real-time
+                                Forensics</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-1.5 h-1.5 rounded-full bg-accentTeal"></div>
+                            <span class="text-white text-xs font-black uppercase tracking-widest">Autonomous
+                                Recovery</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#services"
+                    class="inline-flex items-center justify-center px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest text-white border-2 border-white/10 hover:border-accentTeal hover:text-accentTeal transition-all">
+                    Explore Infrastructure <i class="fas fa-arrow-right ml-3 text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Operations (Services) -->
+    <section class="py-16 md:py-20 bg-[#060a14] border-y border-white/5" id="services">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-10">
+                <div class="reveal-hidden">
+                    <div
+                        class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                        Core Operations
+                    </div>
+                    <h2 class="text-white text-4xl lg:text-5xl font-black leading-tight tracking-tight uppercase">
+                        Tactical <span class="text-accentTeal">Defense</span> Modules.
+                    </h2>
+                </div>
+                <p class="text-gray-500 font-bold text-sm max-w-[400px] mb-2 reveal-hidden">
+                    Deploying specialized security frameworks tailored for high-stakes enterprise environments.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+                <!-- Operation 1 -->
+                <div
+                    class="bg-white/5 border border-white/5 p-8 md:p-10 rounded-2xl md:rounded-3xl hover:border-accentTeal/50 transition-all group reveal-hidden glitch-hover">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-black flex items-center justify-center text-accentTeal text-2xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-black uppercase tracking-tight mb-4">Penetration Forge</h3>
+                    <p class="text-gray-500 text-sm font-bold leading-relaxed mb-8">
+                        Aggressive red-team simulations to identify and patch vulnerabilities before adversaries find
+                        them.
+                    </p>
+                    <a href="#"
+                        class="text-accentTeal text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Initiate Scan <i class="fas fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+                <!-- Operation 2 -->
+                <div
+                    class="bg-accentTeal border border-accentTeal p-8 md:p-10 rounded-2xl md:rounded-3xl transition-all group reveal-hidden">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-black flex items-center justify-center text-accentTeal text-2xl mb-8">
+                        <i class="fas fa-fort-awesome"></i>
+                    </div>
+                    <h3 class="text-black text-xl font-black uppercase tracking-tight mb-4">Cloud Bastion</h3>
+                    <p class="text-black/70 text-sm font-bold leading-relaxed mb-8">
+                        Hardening distributed infrastructure with zero-trust architecture and neural-link fortification.
+                    </p>
+                    <a href="#"
+                        class="text-black text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Deploy Shields <i class="fas fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+                <!-- Operation 3 -->
+                <div
+                    class="bg-white/5 border border-white/5 p-8 md:p-10 rounded-2xl md:rounded-3xl hover:border-accentTeal/50 transition-all group reveal-hidden glitch-hover">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-black flex items-center justify-center text-accentTeal text-2xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3 class="text-white text-xl font-black uppercase tracking-tight mb-4">Threat Hunting</h3>
+                    <p class="text-gray-500 text-sm font-bold leading-relaxed mb-8">
+                        Proactive deep-web surveillance and autonomous telemetry analysis to neutralize zero-day
+                        threats.
+                    </p>
+                    <a href="#"
+                        class="text-accentTeal text-[10px] font-black uppercase tracking-widest flex items-center gap-2 group-hover:gap-4 transition-all">
+                        View Intel <i class="fas fa-chevron-right text-[8px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Operational Banner -->
+            <div
+                class="bg-white p-10 md:p-16 rounded-2xl md:rounded-[3rem] flex flex-col lg:flex-row justify-between items-center gap-10 reveal-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                <div class="max-w-[600px] text-center lg:text-left">
+                    <h2 class="text-black text-3xl lg:text-4xl font-black mb-4 uppercase leading-tight">Secure your
+                        infrastructure <br><span class="text-gray-400">Against the Unknown.</span></h2>
+                    <p class="text-gray-600 font-bold text-lg">Partner with NexAI's elite security task force.</p>
+                </div>
+                <a href="contact.html"
+                    class="inline-flex items-center justify-center px-10 py-5 rounded-full font-black text-white bg-black hover:scale-105 active:scale-95 transition-all shrink-0 tracking-widest text-[10px] uppercase shadow-2xl">
+                    Request Deployment
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Vault (Portfolio) -->
+    <section class="py-16 md:py-20 bg-black border-y border-white/5 relative" id="portfolio">
+        <!-- Vertical Data Stream -->
+        <div class="absolute inset-y-0 left-0 w-1 px-4 flex flex-col justify-around opacity-20 pointer-events-none">
+            <div class="text-[8px] text-accentTeal font-mono vertical-text">DATA_NODE_01</div>
+            <div class="text-[8px] text-accentTeal font-mono vertical-text">SECURE_CHANNEL</div>
+            <div class="text-[8px] text-accentTeal font-mono vertical-text">ENCRYPT_V8</div>
+        </div>
+
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                    The Vault
+                </div>
+                <h2 class="text-white text-4xl lg:text-5xl font-black mb-10 leading-tight tracking-tight uppercase">
+                    Secured <span class="text-accentTeal">Assets</span> & Intel.
+                </h2>
+
+                <!-- Filters -->
+                <div id="portfolio-filters" class="flex justify-center gap-8 mb-12 flex-wrap">
+                    <button data-filter="all"
+                        class="filter-btn text-accentTeal font-black text-[10px] uppercase tracking-widest border-b-2 border-accentTeal pb-2 transition">Project://All</button>
+                    <button data-filter="web"
+                        class="filter-btn text-white/40 font-black text-[10px] uppercase tracking-widest border-b-2 border-transparent hover:text-accentTeal pb-2 transition">Sec://Infrastruct</button>
+                    <button data-filter="branding"
+                        class="filter-btn text-white/40 font-black text-[10px] uppercase tracking-widest border-b-2 border-transparent hover:text-accentTeal pb-2 transition">Enc://Protocol</button>
+                    <button data-filter="app"
+                        class="filter-btn text-white/40 font-black text-[10px] uppercase tracking-widest border-b-2 border-transparent hover:text-accentTeal pb-2 transition">Ops://Network</button>
+                </div>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Vault Item 1 -->
+                <div data-category="web" class="portfolio-item group reveal-hidden">
+                    <div
+                        class="relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/5 bg-black hover:shadow-[0_0_30px_rgba(34,197,94,0.15)] transition-all duration-500">
+                        <!-- Scanning Line (Local to Card) -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-transparent via-accentTeal/10 to-transparent w-20 h-full animate-[scan-h_3s_linear_infinite] z-20 pointer-events-none">
+                        </div>
+
+                        <div class="h-[300px] md:h-[400px] overflow-hidden relative"> <!-- Increased height -->
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80"
+                                alt="Operation"
+                                class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            <!-- HUD Corner Overlay -->
+                            <div
+                                class="absolute top-4 left-4 p-2 border-t-2 border-l-2 border-accentTeal/40 w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                            <div
+                                class="absolute bottom-4 right-4 p-2 border-b-2 border-r-2 border-accentTeal/40 w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div
+                            class="p-6 md:p-8 border-t border-white/10 flex justify-between items-center group-hover:bg-accentTeal/5 transition-colors">
+                            <div>
+                                <span
+                                    class="text-accentTeal text-[10px] font-black tracking-widest uppercase mb-2 block">Case
+                                    ID: #7721-B</span>
+                                <h3 class="text-white text-xl md:text-2xl font-black uppercase tracking-tight">Fintech
+                                    Fortification</h3>
+                            </div>
+                            <a href="casestudy.html"
+                                class="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl border border-white/10 flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all duration-300">
+                                <i class="fas fa-expand-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vault Item 2 -->
+                <div data-category="branding" class="portfolio-item group reveal-hidden">
+                    <div
+                        class="relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/5 bg-black hover:shadow-[0_0_30px_rgba(34,197,94,0.15)] transition-all duration-500">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-transparent via-accentTeal/10 to-transparent w-20 h-full animate-[scan-h_3s_linear_infinite] z-20 pointer-events-none delay-500">
+                        </div>
+
+                        <div class="h-[300px] md:h-[400px] overflow-hidden relative"> <!-- Increased height -->
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80"
+                                alt="Operation"
+                                class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            <!-- HUD Corner Overlay -->
+                            <div
+                                class="absolute top-4 left-4 p-2 border-t-2 border-l-2 border-accentTeal/40 w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                            <div
+                                class="absolute bottom-4 right-4 p-2 border-b-2 border-r-2 border-accentTeal/40 w-8 h-8 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-6 md:p-8 border-t border-white/10 flex justify-between items-center group-hover:bg-accentTeal/5 transition-colors">
+                            <div>
+                                <span
+                                    class="text-accentTeal text-[10px] font-black tracking-widest uppercase mb-2 block">Case
+                                    ID: #9902-X</span>
+                                <h3 class="text-white text-xl md:text-2xl font-black uppercase tracking-tight">Quantum
+                                    Shield Protocol</h3>
+                            </div>
+                            <a href="casestudy.html"
+                                class="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl border border-white/10 flex items-center justify-center text-white group-hover:bg-accentTeal group-hover:text-black group-hover:border-accentTeal transition-all duration-300">
+                                <i class="fas fa-expand-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tactical Superiority (Why Us) -->
+    <section class="py-16 md:py-20 bg-black relative" id="why-us">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- Right: Graphic -->
+                <div class="reveal-hidden lg:order-2">
+                    <div
+                        class="relative rounded-2xl md:rounded-[3rem] overflow-hidden border border-white/10 bg-white/5">
+                        <!-- HUD Elements Overlay -->
+                        <div class="absolute top-6 left-6 md:top-10 md:left-10 z-10 space-y-2">
+                            <div
+                                class="bg-black/80 backdrop-blur-md border border-accentTeal/30 px-4 py-2 rounded-lg flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></div>
+                                <span class="text-white text-[9px] font-black uppercase tracking-widest">Target
+                                    Acquired</span>
+                            </div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+                            alt="Security Tech"
+                            class="w-full grayscale-[0.3] opacity-90 hover:opacity-100 transition-opacity duration-700">
+                    </div>
+                </div>
+
+                <!-- Left: Content -->
+                <div class="reveal-hidden lg:order-1">
+                    <div
+                        class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                        Tactical Superiority
+                    </div>
+                    <h2 class="text-white text-4xl lg:text-5xl font-black mb-8 leading-tight tracking-tight uppercase">
+                        The Science of <br> <span class="text-accentTeal">Invisibility.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg font-medium leading-relaxed mb-10">
+                        We operate in the shadows to protect your light. Our methodology fuses
+                        offensive expertise with defensive architectural mastery, resulting in a
+                        security posture that is not just heard of, but felt.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                        <div
+                            class="p-8 rounded-2xl md:rounded-3xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-all group">
+                            <i
+                                class="fas fa-brain text-accentTeal text-3xl mb-6 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="text-white text-lg font-black uppercase mb-2">Neural Analysis</h4>
+                            <p class="text-gray-500 text-xs font-bold leading-relaxed tracking-wide">Autonomous behavior
+                                tracking for 0-day pattern recognition.</p>
+                        </div>
+                        <div
+                            class="p-8 rounded-2xl md:rounded-3xl bg-white/5 border border-white/5 hover:border-accentTeal/30 transition-all group">
+                            <i
+                                class="fas fa-paper-plane text-accentTeal text-3xl mb-6 group-hover:scale-110 transition-transform"></i>
+                            <h4 class="text-white text-lg font-black uppercase mb-2">Rapid Response</h4>
+                            <p class="text-gray-500 text-xs font-bold leading-relaxed tracking-wide">Global mitigation
+                                within 2.4ms of anomaly detection.</p>
+                        </div>
+                    </div>
+
+                    <a href="about.html"
+                        class="inline-flex items-center justify-center px-10 py-4 rounded-full font-black text-[10px] uppercase tracking-widest text-white border-2 border-white/10 hover:border-accentTeal hover:text-accentTeal transition-all shadow-[0_0_30px_rgba(255,255,255,0.02)]">
+                        Full Capabilities Brief
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+    </section>
+
+    <!-- Secure Feedback (Testimonials) -->
+    <section class="py-16 md:py-20 bg-[#060a14] border-y border-white/5 relative overflow-hidden">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-10 border border-accentTeal/20">
+                Secure Feedback
+            </div>
+
+            <div class="relative max-w-[900px] mx-auto overflow-hidden">
+                <div id="testimonial-track"
+                    class="flex transition-transform duration-700 ease-[cubic-bezier(0.2,0,0.2,1)] w-full">
+                    <!-- slide 1 -->
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-8">
+                            <div class="absolute -inset-2 bg-accentTeal/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                                alt="Michael"
+                                class="relative w-24 h-24 rounded-full border-2 border-accentTeal object-cover">
+                        </div>
+                        <h4 class="text-white text-2xl font-black uppercase tracking-tight mb-1">Director of Intel</h4>
+                        <p class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-8">DataCorp
+                            Systems</p>
+                        <p class="text-white text-2xl sm:text-3xl font-medium leading-relaxed italic max-w-[700px]">
+                            "NexAI's autonomous defense layer didn't just stop attacks; it transformed our entire
+                            security posture. Their 2.4ms mitigation time is unmatched in the industry."
+                        </p>
+                    </div>
+                    <!-- slide 2 -->
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-8">
+                            <div class="absolute -inset-2 bg-accentTeal/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+                                alt="Sarah"
+                                class="relative w-24 h-24 rounded-full border-2 border-accentTeal object-cover">
+                        </div>
+                        <h4 class="text-white text-2xl font-black uppercase tracking-tight mb-1">CTO // Global Ops</h4>
+                        <p class="text-accentTeal text-[10px] font-black uppercase tracking-widest mb-8">Fintech Fusion
+                        </p>
+                        <p class="text-white text-2xl sm:text-3xl font-medium leading-relaxed italic max-w-[700px]">
+                            "The level of technical sophistication NexAI brought to our cloud bastion projects was
+                            astounding. They engineer security with mathematical precision."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-3 mt-16" id="testimonial-dots">
+                <button class="testi-dot w-8 h-1 rounded-full bg-accentTeal transition-all duration-300"></button>
+                <button
+                    class="testi-dot w-2 h-1 rounded-full bg-white/10 hover:bg-white/30 transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Task Force (Team) -->
+    <section class="py-16 md:py-20 bg-black relative" id="team">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                Security Task Force
+            </div>
+            <h2 class="text-white text-4xl lg:text-5xl font-black mb-16 leading-tight tracking-tight uppercase">
+                Elite <span class="text-accentTeal">Operatives.</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Team 1 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="relative rounded-[2rem] overflow-hidden border border-white/5 aspect-[3/4] mb-6 bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                            alt="Operative"
+                            class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700">
+                        <!-- Socials -->
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-accentTeal text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-xl font-black uppercase tracking-tight">KANE // VORTEX</h4>
+                    <span class="text-accentTeal text-[10px] font-black uppercase tracking-[0.2em]">Offensive
+                        Lead</span>
+                </div>
+                <!-- Team 2 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="relative rounded-[2rem] overflow-hidden border border-white/5 aspect-[3/4] mb-6 bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+                            alt="Operative"
+                            class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-accentTeal text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-xl font-black uppercase tracking-tight">NOVA // SIGNAL</h4>
+                    <span class="text-accentTeal text-[10px] font-black uppercase tracking-[0.2em]">Neural
+                        Architect</span>
+                </div>
+                <!-- Team 3 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="relative rounded-[2rem] overflow-hidden border border-white/5 aspect-[3/4] mb-6 bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80"
+                            alt="Operative"
+                            class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-accentTeal text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-xl font-black uppercase tracking-tight">AXEL // CYPHER</h4>
+                    <span class="text-accentTeal text-[10px] font-black uppercase tracking-[0.2em]">Mitigation
+                        Expert</span>
+                </div>
+                <!-- Team 4 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="relative rounded-[2rem] overflow-hidden border border-white/5 aspect-[3/4] mb-6 bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80"
+                            alt="Operative"
+                            class="w-full h-full object-cover opacity-90 grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700">
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center gap-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-accentTeal text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h4 class="text-white text-xl font-black uppercase tracking-tight">MAYA // GHOST</h4>
+                    <span class="text-accentTeal text-[10px] font-black uppercase tracking-[0.2em]">Infiltration
+                        Analyst</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tactical Insights (Blog) -->
+    <section class="py-16 md:py-20 bg-[#060a14] border-y border-white/5" id="blog">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                    Tactical Insights
+                </div>
+                <h2 class="text-white text-4xl lg:text-5xl font-black mb-10 leading-tight tracking-tight uppercase">
+                    Threat <span class="text-accentTeal">Intel</span> Reports.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-[1100px] mx-auto">
+                <!-- Blog 1 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="bg-black border border-white/5 rounded-[2rem] overflow-hidden flex flex-col md:flex-row hover:border-accentTeal/30 transition-all h-full">
+                        <div class="w-full md:w-1/2 overflow-hidden border-b md:border-b-0 md:border-r border-white/5">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+                                alt="Intel"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 grayscale-[0.3]">
+                        </div>
+                        <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                            <div
+                                class="flex items-center gap-3 text-accentTeal text-[9px] font-black uppercase tracking-widest mb-4">
+                                <i class="fas fa-calendar-alt"></i> 14 MAR 2026
+                            </div>
+                            <h3 class="text-white text-xl font-black uppercase leading-tight mb-6">Quantum Resistance in
+                                Modern Infrastructure</h3>
+                            <a href="intelligence-detail.html"
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full font-black text-[9px] uppercase tracking-widest text-white border border-white/10 group-hover:bg-accentTeal group-hover:text-black transition-all">
+                                Access Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Blog 2 -->
+                <div class="group reveal-hidden">
+                    <div
+                        class="bg-black border border-white/5 rounded-[2rem] overflow-hidden flex flex-col md:flex-row hover:border-accentTeal/30 transition-all h-full">
+                        <div class="w-full md:w-1/2 overflow-hidden border-b md:border-b-0 md:border-r border-white/5">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80"
+                                alt="Intel"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 grayscale-[0.3]">
+                        </div>
+                        <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                            <div
+                                class="flex items-center gap-3 text-accentTeal text-[9px] font-black uppercase tracking-widest mb-4">
+                                <i class="fas fa-calendar-alt"></i> 10 MAR 2026
+                            </div>
+                            <h3 class="text-white text-xl font-black uppercase leading-tight mb-6">Autonomous Threat
+                                Mitigation: A Case Study</h3>
+                            <a href="intelligence-detail.html"
+                                class="inline-flex items-center justify-center px-6 py-3 rounded-full font-black text-[9px] uppercase tracking-widest text-white border border-white/10 group-hover:bg-accentTeal group-hover:text-black transition-all">
+                                Access Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Common Security Queries (FAQ) -->
+    <section class="py-16 md:py-20 bg-black" id="faq">
+        <div class="w-full max-w-[900px] mx-auto px-6">
+            <div class="text-center mb-16">
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 border border-accentTeal/20">
+                    Security FAQ
+                </div>
+                <h2 class="text-white text-4xl lg:text-5xl font-black mb-8 leading-tight tracking-tight uppercase">
+                    Protocol <span class="text-accentTeal">Clarity.</span>
+                </h2>
+            </div>
+
+            <div class="flex flex-col gap-6">
+                <!-- FAQ Item 1 -->
+                <div
+                    class="faq-item bg-white/5 border border-white/5 rounded-[2rem] overflow-hidden transition-all hover:border-accentTeal/20">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-black p-8 text-white text-lg uppercase tracking-tight text-left focus:outline-none">
+                        How does autonomous mitigation work?
+                        <span class="faq-icon transition-transform duration-500 text-accentTeal">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="text-gray-400 px-8 pb-8 pt-2 font-medium leading-relaxed border-t border-white/5">
+                            Our AI-driven engine analyzes network traffic in real-time, identifying 0-day patterns and
+                            deploying localized micro-sanctuaries to isolate threats within 2.4 milliseconds, preventing
+                            lateral movement without human intervention.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div
+                    class="faq-item bg-white/5 border border-white/5 rounded-[2rem] overflow-hidden transition-all hover:border-accentTeal/20">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-black p-8 text-white text-lg uppercase tracking-tight text-left focus:outline-none">
+                        What is your "Zero-Trust Sanctuary"?
+                        <span class="faq-icon transition-transform duration-500 text-accentTeal">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="text-gray-400 px-8 pb-8 pt-2 font-medium leading-relaxed border-t border-white/5">
+                            It's a proprietary architecture where every data packet and user action is verified
+                            regardless of origin. We create immutable barriers around critical assets, ensuring that
+                            even internal breaches remain confined.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div
+                    class="faq-item bg-white/5 border border-white/5 rounded-[2rem] overflow-hidden transition-all hover:border-accentTeal/20">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center font-black p-8 text-white text-lg uppercase tracking-tight text-left focus:outline-none">
+                        Can you integrate with legacy systems?
+                        <span class="faq-icon transition-transform duration-500 text-accentTeal">
+                            <i class="fas fa-chevron-down"></i>
+                        </span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-500 max-h-0">
+                        <div class="text-gray-400 px-8 pb-8 pt-2 font-medium leading-relaxed border-t border-white/5">
+                            Yes. We deploy "Shield Wrappers" around existing infrastructure, providing a modern security
+                            layer without requiring a total overhaul of your current technological stack.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Response Protocol (Contact & Footer) -->
+    <footer id="contact" class="bg-black pt-16 border-t border-white/5">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <!-- Terminal Contact Box -->
+            <div
+                class="flex flex-col lg:flex-row bg-black border border-white/10 rounded-2xl md:rounded-[3rem] overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] mb-24 relative">
+                <!-- Decorative Corner Accents -->
+                <div class="absolute top-0 right-0 p-10 opacity-10 pointer-events-none">
+                    <i class="fas fa-shield-alt text-9xl text-accentTeal"></i>
+                </div>
+
+                <!-- Left Info (Dark Terminal Style) -->
+                <div
+                    class="w-full lg:w-[40%] bg-white/5 p-12 lg:p-16 flex flex-col justify-center border-r border-white/5">
+                    <div
+                        class="inline-flex items-center gap-2 text-accentTeal font-mono text-[10px] uppercase tracking-[0.3em] mb-8">
+                        <span class="w-2 h-2 rounded-full bg-accentTeal animate-pulse"></span>
+                        Channel://Secured
+                    </div>
+                    <h2 class="text-white text-3xl lg:text-4xl font-black uppercase tracking-tight mb-6">Initiate <br>
+                        <span class="text-accentTeal">Deployment.</span>
+                    </h2>
+                    <p class="text-gray-400 font-bold mb-12 leading-relaxed">Submit your request through our encrypted
+                        gateway for immediate tactical review.</p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-accentTeal group-hover:bg-accentTeal group-hover:text-black transition-all">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-black uppercase text-[10px] tracking-widest mb-1">Response
+                                    Time</h5>
+                                <span class="text-gray-500 font-bold">&lt; 15 Minutes</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-5 group">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-accentTeal group-hover:bg-accentTeal group-hover:text-black transition-all">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-black uppercase text-[10px] tracking-widest mb-1">Global HQ
+                                </h5>
+                                <span class="text-gray-500 font-bold">New York // Silicon Alley</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Terminal -->
+                    <div class="flex gap-4 mt-16">
+                        <a href="#"
+                            class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-accentTeal hover:border-accentTeal transition-all"><i
+                                class="fab fa-twitter text-sm"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-accentTeal hover:border-accentTeal transition-all"><i
+                                class="fab fa-linkedin-in text-sm"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white/40 hover:text-accentTeal hover:border-accentTeal transition-all"><i
+                                class="fab fa-github text-sm"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Form (Clean & Strategic) -->
+                <div class="w-full lg:w-[60%] p-12 lg:p-16 bg-black">
+                    <form id="contact-form" class="space-y-8" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="flex flex-col gap-3">
+                                <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Codename
+                                    (First Name)</label>
+                                <input type="text" id="fname" name="fname" required
+                                    class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition font-medium"
+                                    placeholder="Identity 01">
+                                <span
+                                    class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Codename
+                                    is required</span>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Last
+                                    Name</label>
+                                <input type="text" id="lname" name="lname" required
+                                    class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition font-medium"
+                                    placeholder="Orion">
+                                <span
+                                    class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Last
+                                    name is required</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Secure
+                                Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition font-medium"
+                                placeholder="node@nexus.com">
+                            <span
+                                class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Valid
+                                secure email required</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Tactical
+                                Line (Phone)</label>
+                            <div class="flex gap-3">
+                                <select id="country-code"
+                                    class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition w-32 appearance-none cursor-pointer font-medium">
+                                    <option value="+1" class="bg-black">🇺🇸 +1</option>
+                                    <option value="+44" class="bg-black">🇬🇧 +44</option>
+                                    <option value="+91" class="bg-black">🇮🇳 +91</option>
+                                    <option value="+61" class="bg-black">🇦🇺 +61</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" required
+                                    class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition flex-1 font-medium"
+                                    placeholder="000 000-0000">
+                            </div>
+                            <span
+                                class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Valid
+                                tactical line required</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Inquiry
+                                Vector</label>
+                            <select id="subject" name="subject" required
+                                class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition font-medium appearance-none cursor-pointer">
+                                <option value="" class="bg-black">Select Vector</option>
+                                <option value="audit" class="bg-black">System Audit</option>
+                                <option value="def" class="bg-black">Defensive Build</option>
+                                <option value="pentest" class="bg-black">Penetration Test</option>
+                                <option value="ops" class="bg-black">Strategic Operations</option>
+                            </select>
+                            <span
+                                class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Inquiry
+                                vector selection required</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-white text-[10px] font-black uppercase tracking-widest pl-1">Strategic
+                                Brief</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="bg-white/5 border border-white/10 p-5 rounded-2xl text-white focus:outline-none focus:border-accentTeal/50 transition font-medium resize-none"
+                                placeholder="Provide mission parameters..."></textarea>
+                            <span
+                                class="error-msg text-[9px] font-black uppercase tracking-widest text-red-500 hidden pl-1">Mission
+                                briefing is required</span>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-accentTeal hover:bg-white text-black font-black uppercase tracking-[0.2em] py-6 rounded-2xl transition-all duration-300 text-[11px] shadow-[0_10px_30px_rgba(45,212,191,0.2)] hover:shadow-none hover:translate-y-1">
+                            Authorize Submission
+                        </button>
+                        <div id="form-status"
+                            class="hidden text-center p-4 rounded-2xl font-black uppercase text-[10px] tracking-widest">
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 py-16 border-t border-white/5">
+                <div class="space-y-6">
+                    <a href="#" class="text-white text-3xl font-black tracking-tighter uppercase">NexAI<span
+                            class="text-accentTeal">_</span></a>
+                    <p class="text-gray-500 text-xs font-bold leading-relaxed">Securing the next generation of digital
+                        frontiers through autonomous intelligence and tactical architectural mastery.</p>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-white text-[10px] font-black uppercase tracking-[0.3em]">Operational</h4>
+                    <ul class="space-y-3 text-xs font-bold text-gray-500">
+                        <li><a href="about.html" class="hover:text-accentTeal transition">About Agency</a></li>
+                        <li><a href="#services" class="hover:text-accentTeal transition">Core Defenses</a></li>
+                        <li><a href="#portfolio" class="hover:text-accentTeal transition">Assigned Cases</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-white text-[10px] font-black uppercase tracking-[0.3em]">Resources</h4>
+                    <ul class="space-y-3 text-xs font-bold text-gray-500">
+                        <li><a href="#" class="hover:text-accentTeal transition">Intel Hub</a></li>
+                        <li><a href="#" class="hover:text-accentTeal transition">FAQ Protocol</a></li>
+                        <li><a href="contact.html" class="hover:text-accentTeal transition">Secure Contact</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h4 class="text-white text-[10px] font-black uppercase tracking-[0.3em]">Alerts</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Email@node"
+                            class="bg-white/5 border border-white/10 border-r-0 py-3.5 px-5 outline-none rounded-l-xl focus:border-accentTeal/50 w-full text-white text-xs font-bold transition">
+                        <button class="bg-accentTeal hover:bg-white text-black px-6 rounded-r-xl transition-all"><i
+                                class="fas fa-rss"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-10 border-t border-white/5 text-center">
+                <p class="text-[9px] font-black uppercase tracking-[0.4em] text-gray-600">&copy; 2026 NEXAI SEC_OPS. ALL
+                    RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Portfolio Filter Logic --
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('text-accentTeal', 'border-accentTeal', 'font-semibold');
+                        b.classList.add('text-white', 'border-transparent', 'font-medium');
+                    });
+                    btn.classList.add('text-accentTeal', 'border-accentTeal', 'font-semibold');
+                    btn.classList.remove('text-white', 'border-transparent', 'font-medium');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filterValue === 'all' || filterValue === category) {
+                            item.classList.remove('hidden');
+                            setTimeout(() => {
+                                item.classList.remove('opacity-0', 'scale-95');
+                                item.classList.add('opacity-100', 'scale-100');
+                                item.style.display = '';
+                            }, 50);
+                        } else {
+                            item.classList.remove('opacity-100', 'scale-100');
+                            item.classList.add('opacity-0', 'scale-95');
+                            setTimeout(() => {
+                                if (item.classList.contains('opacity-0')) {
+                                    item.classList.add('hidden');
+                                }
+                            }, 500);
+                        }
+                    });
+                });
+            });
+
+            // -- Testimonial Slider Logic --
+            const track = document.getElementById('testimonial-track');
+            const dots = document.querySelectorAll('.testi-dot');
+            let currentSlide = 0;
+            const totalSlides = dots.length;
+            let slideInterval;
+
+            function showSlide(index) {
+                // Slide the track
+                if (track) {
+                    track.style.transform = `translateX(-${index * 100}%)`;
+                }
+
+                // Update dots
+                dots.forEach(d => {
+                    d.classList.remove('w-6', 'bg-accentTeal');
+                    d.classList.add('w-2', 'bg-borderColor');
+                });
+
+                if (dots[index]) {
+                    dots[index].classList.remove('w-2', 'bg-borderColor');
+                    dots[index].classList.add('w-6', 'bg-accentTeal');
+                }
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                let next = (currentSlide + 1) % totalSlides;
+                showSlide(next);
+            }
+
+            // Click dots
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval); // pause auto-rotate if tapped manually
+                    showSlide(idx);
+                    slideInterval = setInterval(nextSlide, 5000); // restart
+                });
+            });
+
+            // Initialize auto-rotate
+            if (totalSlides > 0) {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            // -- Mobile Menu Toggle Logic --
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isMenuOpen = false;
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    isMenuOpen = !isMenuOpen;
+                    if (isMenuOpen) {
+                        // Open Menu
+                        mobileMenu.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-times"></i>';
+                        mobileBtn.classList.add('rotate-90');
+                        document.body.classList.add('overflow-hidden');
+                    } else {
+                        // Close Menu
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    }
+                });
+
+                // Close menu when clicking a mobile link
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        isMenuOpen = false;
+                        mobileMenu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        mobileBtn.classList.remove('rotate-90');
+                        document.body.classList.remove('overflow-hidden');
+                    });
+                });
+            }
+
+            // -- FAQ Smooth Accordion Logic --
+            const faqs = document.querySelectorAll('.faq-item');
+            faqs.forEach(faq => {
+                const btn = faq.querySelector('.faq-btn');
+                const content = faq.querySelector('.faq-content');
+                const icon = faq.querySelector('.faq-icon');
+
+                btn.addEventListener('click', () => {
+                    const isOpen = faq.classList.contains('open');
+
+                    faqs.forEach(other => {
+                        other.classList.remove('open');
+                        other.querySelector('.faq-content').style.maxHeight = '0px';
+                        other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        faq.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+
+            // -- Spotlight Card Glow Effect --
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--x', `${x}px`);
+                    card.style.setProperty('--y', `${y}px`);
+                });
+            });
+
+            // -- Typewriter Effect --
+            const words = ["Encryption", "Mitigation", "Shielding", "Sanctuary"];
+            let wordIndex = 0; let charIndex = 0; let isDeleting = false;
+            function typeString() {
+                const currentWord = words[wordIndex];
+                const typewriter = document.getElementById('cyber-typewriter');
+                if (!typewriter) return;
+
+                if (isDeleting) {
+                    typewriter.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                    if (charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; setTimeout(typeString, 600); return; }
+                } else {
+                    typewriter.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === currentWord.length) { isDeleting = true; setTimeout(typeString, 2500); return; }
+                }
+                setTimeout(typeString, isDeleting ? 40 : 120);
+            }
+            if (document.getElementById('cyber-typewriter')) typeString();
+
+            // -- Animated Number Counters --
+            const counters = document.querySelectorAll('.counter');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += step;
+                            if (current < target) {
+                                entry.target.innerText = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCounter();
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            counters.forEach(counter => counterObserver.observe(counter));
+
+            // -- ScrollSpy Logic --
+            const sections = document.querySelectorAll('section[id], footer[id], div[id="home"]');
+            const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+            window.addEventListener('scroll', () => {
+                let current = "";
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-accentTeal', 'active-link');
+                    link.classList.add('text-white');
+                    if (link.getAttribute('data-section') === current) {
+                        link.classList.add('text-accentTeal', 'active-link');
+                        link.classList.remove('text-white');
+                    }
+                });
+            });
+
+            // -- Contact Form Validation --
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    let isValid = true;
+                    const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
+                    const status = document.getElementById('form-status');
+
+                    inputs.forEach(input => {
+                        const errorMsg = input.closest('.flex-col').querySelector('.error-msg');
+
+                        let isInputValid = true;
+                        if (!input.value.trim()) {
+                            isInputValid = false;
+                        } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+                            isInputValid = false;
+                        } else if (input.id === 'phone' && !/^[0-9\s\-+]{7,15}$/.test(input.value)) {
+                            isInputValid = false;
+                        }
+
+                        if (!isInputValid) {
+                            input.classList.add('border-red-500');
+                            input.classList.remove('border-white/10');
+                            if (errorMsg) errorMsg.classList.remove('hidden');
+                            isValid = false;
+                        } else {
+                            input.classList.remove('border-red-500');
+                            input.classList.add('border-white/10');
+                            if (errorMsg) errorMsg.classList.add('hidden');
+                        }
+                    });
+
+                    if (isValid) {
+                        status.classList.remove('hidden', 'bg-red-500/20', 'text-red-500');
+                        status.classList.add('bg-accentTeal/20', 'text-accentTeal');
+                        status.innerText = "Thank you! Your message has been sent successfully.";
+                        contactForm.reset();
+                        setTimeout(() => status.classList.add('hidden'), 5000);
+                    }
+                });
+            }
+
+            // -- Scroll to Top Logic --
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0);
+            });
+
+            // -- Lenis & Parallax Initialization --
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 1,
+                smoothTouch: false,
+                touchMultiplier: 2,
+                infinite: false,
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ({ scroll }) => {
+                // Background Shapes Parallax
+                document.querySelectorAll('.parallax-shape').forEach(shape => {
+                    const speed = shape.getAttribute('data-speed') || 0.1;
+                    shape.style.transform = `translateY(${scroll * speed}px)`;
+                });
+
+                // Hero Image Parallax
+                const heroParallax = document.querySelector('.hero-parallax');
+                if (heroParallax) {
+                    heroParallax.style.transform = `translateY(${scroll * 0.12}px)`;
+                }
+
+                // Header Hide/Show on Scroll
+                const header = document.getElementById('header');
+                if (scroll > 100) {
+                    header.classList.add('py-2', 'bg-bgCard/98');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('py-2', 'bg-bgCard/98');
+                    header.classList.add('py-4');
+                }
+            });
+
+            // Section & Element Reveal Animation
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        revealObserver.unobserve(entry.target); // Stop observing once revealed
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-hidden').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+        });
+    </script>
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top"
+        class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accentTeal text-black flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 z-[100] hover:-translate-y-1 hover:bg-accentTealHover">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+
+</html>

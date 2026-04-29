@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI - Contact Us</title>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <style>
+        /* Section Reveal Animations */
+        .reveal-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Smooth Anchor Scroll Fix for Lenis */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { bgMain: '#0b0d10', bgCard: '#15181e', bgCardHover: '#1c2028', accentTeal: '#00e5a3', accentTealHover: '#00c78c', borderColor: '#232830' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-bgMain text-gray-400 font-sans leading-relaxed overflow-x-hidden pt-20">
+
+    <!-- Parallax Background Shapes -->
+    <div class="parallax-shape fixed top-[15%] left-[-5%] w-[400px] h-[400px] bg-accentTeal/5 rounded-full blur-[120px] pointer-events-none z-[-1]"
+        data-speed="0.05"></div>
+    <div class="parallax-shape fixed top-[40%] right-[-10%] w-[500px] h-[500px] bg-accentTeal/10 rounded-full blur-[150px] pointer-events-none z-[-1]"
+        data-speed="0.1"></div>
+
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 py-4 lg:py-4 bg-bgCard/95 backdrop-blur-md border-b border-borderColor shadow-md transition-all duration-300">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight">NexAI<span
+                    class="text-accentTeal">.</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="index.html" class="text-white font-medium transition hover:text-accentTeal">Home</a>
+                    </li>
+                    <li><a href="about.html" class="text-white font-medium transition hover:text-accentTeal">About
+                            Us</a></li>
+                    <li><a href="index.html#services"
+                            class="text-white font-medium transition hover:text-accentTeal">Services</a></li>
+                    <li><a href="index.html#portfolio"
+                            class="text-white font-medium transition hover:text-accentTeal">Portfolio</a></li>
+                    <li><a href="contact.html"
+                            class="text-accentTeal font-medium transition hover:text-accentTeal">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#contact"
+                    class="hidden lg:inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold text-black bg-accentTeal hover:bg-accentTealHover hover:-translate-y-0.5 transition-all duration-300 shadow-[0_0_15px_rgba(0,229,163,0.3)]">Get
+                    a Quote</a>
+                <button class="lg:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header Hero -->
+    <section class="py-24 lg:py-32 text-center border-b border-borderColor relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-accentTeal/5 blur-[100px] rounded-full h-w-1/2 left-1/4 top-10 pointer-events-none">
+        </div>
+        <div class="w-full max-w-[1320px] mx-auto px-6 relative z-10">
+            <div class="flex items-center justify-center gap-3 text-sm font-semibold tracking-widest uppercase mb-6">
+                <a href="index.html" class="text-gray-400 hover:text-white transition">Home</a>
+                <span class="text-borderColor"><i class="fas fa-chevron-right text-xs"></i></span>
+                <span class="text-accentTeal border-b border-accentTeal pb-0.5">Contact</span>
+            </div>
+            <h1 class="text-white text-5xl md:text-6xl font-extrabold max-w-[800px] mx-auto mb-6 leading-tight">Let's
+                Build Something Great Together</h1>
+            <p class="text-lg max-w-[600px] mx-auto text-gray-400">Whether you have a strategic vision, a complex
+                technical challenge, or just want to say hello, we are here to listen and help.</p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-20 bg-bgMain">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Info Card 1 -->
+                <div
+                    class="bg-bgCard border border-borderColor p-10 rounded-2xl hover:border-accentTeal transition-all duration-300 text-center hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-accentTeal/10 text-accentTeal rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-xl text-white font-bold mb-3">Headquarters</h3>
+                    <p class="text-sm px-4">123 Innovation Drive, Silicon Valley, CA 94025, United States</p>
+                </div>
+                <!-- Info Card 2 -->
+                <div
+                    class="bg-bgCard border border-borderColor p-10 rounded-2xl hover:border-accentTeal transition-all duration-300 text-center hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-accentTeal/10 text-accentTeal rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl text-white font-bold mb-3">Email Us</h3>
+                    <p class="text-sm px-4">hello@nexai.agency<br>support@nexai.agency</p>
+                </div>
+                <!-- Info Card 3 -->
+                <div
+                    class="bg-bgCard border border-borderColor p-10 rounded-2xl hover:border-accentTeal transition-all duration-300 text-center hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-accentTeal/10 text-accentTeal rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-xl text-white font-bold mb-3">Call Us</h3>
+                    <p class="text-sm px-4">Sales: +1 (555) 123-4567<br>Support: +1 (555) 987-6543</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive Contact Block (From Index) -->
+    <section class="py-12" id="contact">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div
+                class="flex flex-col lg:flex-row bg-bgCard border border-borderColor rounded-2xl overflow-hidden shadow-2xl mb-12">
+
+                <!-- Left Mint Teal Information block -->
+                <div class="w-full lg:w-2/5 bg-accentTeal p-10 lg:p-14 flex flex-col justify-center text-black">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold mb-4">Drop us a line!</h2>
+                    <p class="font-semibold text-black/70 mb-10 text-lg">We typically reply to all inquiries within 24
+                        business hours.</p>
+
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-12 h-12 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition text-lg shadow-sm"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#"
+                            class="w-12 h-12 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition text-lg shadow-sm"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="#"
+                            class="w-12 h-12 border border-black/20 rounded-full flex items-center justify-center text-black hover:bg-black hover:text-accentTeal transition text-lg shadow-sm"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Right Dark Form Side -->
+                <div class="w-full lg:w-3/5 p-10 lg:p-14 bg-bgCard">
+                    <form class="flex flex-col gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">First Name</label>
+                                <input type="text"
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="Enter your first name">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">Last Name</label>
+                                <input type="text"
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">Email Address</label>
+                                <input type="email"
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="john@company.com">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-white font-semibold">Phone (Optional)</label>
+                                <input type="tel"
+                                    class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition"
+                                    placeholder="+1 (555) 000-0000">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-white font-semibold">Subject Inquiry</label>
+                            <select
+                                class="bg-bgMain border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition appearance-none">
+                                <option>General Inquiry</option>
+                                <option>Web Development</option>
+                                <option>App Development</option>
+                                <option>UI/UX Design</option>
+                                <option>Marketing</option>
+                            </select>
+                        </div>
+                        <div class="flex flex-col gap-2 mb-2">
+                            <label class="text-white font-semibold">Detailed Message</label>
+                            <textarea rows="5"
+                                class="bg-transparent border border-borderColor p-4 rounded-lg text-white focus:outline-none focus:border-accentTeal transition resize-none"
+                                placeholder="Tell us about your project timeline and requirements..."></textarea>
+                        </div>
+                        <button
+                            class="w-full bg-accentTeal hover:bg-accentTealHover text-black font-extrabold text-lg tracking-wide py-4 mt-2 rounded-lg transition shadow-[0_10px_20px_rgba(0,229,163,0.2)]">Submit
+                            Application <i class="fas fa-paper-plane ml-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & FAQ Combined -->
+    <section class="py-24 border-t border-borderColor">
+        <div class="w-full max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <!-- FAQ -->
+            <div>
+                <div
+                    class="inline-flex items-center gap-2 bg-accentTeal/10 text-accentTeal px-4 py-1.5 rounded-full text-sm font-semibold uppercase tracking-widest mb-4 border border-accentTeal/20">
+                    FAQ</div>
+                <h2 class="text-3xl text-white font-bold mb-8">Frequently Asked Questions</h2>
+
+                <div class="space-y-4">
+                    <div class="border border-borderColor bg-bgCard rounded-xl p-6 hover:border-accentTeal transition">
+                        <h4 class="text-white font-bold mb-2">How much do your services cost?</h4>
+                        <p class="text-sm">Pricing scales linearly with the project's scope. Landing pages start at
+                            standard industry rates while complex SaaS applications are evaluated case-by-case after a
+                            discovery call.</p>
+                    </div>
+                    <div class="border border-borderColor bg-bgCard rounded-xl p-6 hover:border-accentTeal transition">
+                        <h4 class="text-white font-bold mb-2">Do you offer post-launch support?</h4>
+                        <p class="text-sm">Yes, we provide 30-day crucial bug-support standard, and offer comprehensive
+                            monthly retainers for continuous feature delivery and maintenance.</p>
+                    </div>
+                    <div class="border border-borderColor bg-bgCard rounded-xl p-6 hover:border-accentTeal transition">
+                        <h4 class="text-white font-bold mb-2">What is your typical project timeline?</h4>
+                        <p class="text-sm">A standard B2B website takes 4-6 weeks from discovery to deployment. Complex
+                            applications can take anywhere from 3 to 6 months depending on requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Placeholder Graphic -->
+            <div
+                class="relative w-full h-[500px] rounded-2xl overflow-hidden border border-borderColor shadow-xl group">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80"
+                    alt="Map"
+                    class="w-full h-full object-cover group-hover:scale-105 transition duration-700 blur-[2px] opacity-60">
+                <div class="absolute inset-0 flex flex-col justify-center items-center pointer-events-none">
+                    <div
+                        class="w-16 h-16 bg-accentTeal text-black rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(0,229,163,0.8)] mb-4 animate-bounce">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="bg-bgCard border border-borderColor p-4 rounded-xl shadow-2xl backdrop-blur-md">
+                        <p class="text-white font-bold text-center">New York HQ</p>
+                        <p class="text-xs text-accentTeal text-center">Click for directions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#060709] border-t border-borderColor pt-16 pb-6">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+                <div class="lg:col-span-4">
+                    <a href="#" class="text-white text-2xl font-extrabold tracking-tight mb-4 inline-block">NexAI<span
+                            class="text-accentTeal">.</span></a>
+                    <p class="text-sm pr-4 mb-6">Premium digital solutions tailored for your business needs.</p>
+                </div>
+                <!-- Links -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-lg mb-6">Company</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li><a href="about.html" class="hover:text-accentTeal transition">About Us</a></li>
+                        <li><a href="index.html#services" class="hover:text-accentTeal transition">Our Services</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-lg mb-6">Support</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li><a href="contact.html" class="text-accentTeal transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-accentTeal transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-4 lg:pl-6">
+                    <h4 class="text-white font-bold text-lg mb-6">Subscribe</h4>
+                    <p class="mb-5 text-sm">Get the latest insights and updates directly to your inbox.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email"
+                            class="bg-transparent border border-borderColor border-r-0 py-3 px-4 outline-none rounded-l-full focus:border-accentTeal w-full text-white transition">
+                        <button
+                            class="bg-accentTeal hover:bg-accentTealHover text-black px-6 rounded-r-full transition"><i
+                                class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-borderColor pt-6 text-center text-sm">
+                <p>&copy; 2026 NexAI Template. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -- Scroll to Top Logic --
+            const scrollToTopBtn = document.createElement('button');
+            scrollToTopBtn.id = 'scroll-to-top';
+            scrollToTopBtn.className = 'fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accentTeal text-black flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 z-[100] hover:-translate-y-1 hover:bg-accentTealHover';
+            scrollToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            document.body.appendChild(scrollToTopBtn);
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-10');
+                    scrollToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+            scrollToTopBtn.addEventListener('click', () => {
+                lenis.scrollTo(0);
+            });
+
+            // -- Lenis & Parallax Initialization --
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            lenis.on('scroll', ({ scroll }) => {
+                document.querySelectorAll('.parallax-shape').forEach(shape => {
+                    const speed = shape.getAttribute('data-speed') || 0.1;
+                    shape.style.transform = `translateY(${scroll * speed}px)`;
+                });
+            });
+
+            // Section Reveal Animation
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('reveal-hidden');
+                revealObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexAI — Growth Marketing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        violet: '#7c3aed',
+                        violetLight: '#8b5cf6',
+                        violetDim: 'rgba(124,58,237,0.12)',
+                        coral: '#f97316',
+                        coralLight: '#fb923c',
+                        cream: '#fafaf9',
+                        ink: '#1c1917',
+                    },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background: #fafaf9; }
+        .reveal-hidden { opacity: 0; transform: translateY(28px); transition: all 0.75s cubic-bezier(0.2,0,0.2,1); }
+        .reveal-visible { opacity: 1; transform: translateY(0); }
+        .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-lift:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(124,58,237,0.15); }
+        .tag-pill { background: rgba(124,58,237,0.1); color: #7c3aed; border: 1px solid rgba(124,58,237,0.2); }
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        summary::-webkit-details-marker { display: none; }
+        .hero-gradient { background: linear-gradient(135deg, #7c3aed 0%, #f97316 100%); }
+        .text-gradient { background: linear-gradient(135deg, #7c3aed, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .number-bg { background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(249,115,22,0.06)); }
+    </style>
+</head>
+<body class="text-stone-600 font-sans overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 py-4 bg-white/90 backdrop-blur-xl border-b border-stone-100 shadow-sm" id="header">
+        <div class="w-full max-w-[1320px] mx-auto px-6 flex items-center justify-between">
+            <a href="index.html" class="text-ink text-2xl font-extrabold tracking-tight">Nex<span class="text-violet">AI</span></a>
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="#home" class="text-violet font-semibold text-sm">Home</a></li>
+                    <li><a href="#services" class="text-stone-500 hover:text-ink text-sm font-medium transition">Services</a></li>
+                    <li><a href="#results" class="text-stone-500 hover:text-ink text-sm font-medium transition">Results</a></li>
+                    <li><a href="#portfolio" class="text-stone-500 hover:text-ink text-sm font-medium transition">Work</a></li>
+                    <li><a href="#contact" class="text-stone-500 hover:text-ink text-sm font-medium transition">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm text-white bg-violet hover:bg-violetLight transition-all shadow-lg shadow-violet/20">
+                    Let's Grow <i class="fas fa-rocket text-[10px]"></i>
+                </a>
+                <button id="mobile-menu-btn" class="lg:hidden text-ink text-xl"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="lg:hidden absolute top-[100%] left-0 w-full h-[100vh] bg-white border-t border-stone-100 flex flex-col items-center pt-16 gap-8 opacity-0 -translate-y-4 pointer-events-none transition-all duration-300">
+            <a href="#home" class="mobile-link text-ink hover:text-violet transition text-2xl font-bold">Home</a>
+            <a href="#services" class="mobile-link text-ink hover:text-violet transition text-2xl font-bold">Services</a>
+            <a href="#results" class="mobile-link text-ink hover:text-violet transition text-2xl font-bold">Results</a>
+            <a href="#portfolio" class="mobile-link text-ink hover:text-violet transition text-2xl font-bold">Work</a>
+            <a href="contact.html" class="mobile-link text-violet text-2xl font-bold mt-4">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="pt-32 pb-0 relative overflow-hidden" id="home">
+        <!-- Purple blob -->
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-violet/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-coral/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <!-- Top badge -->
+            <div class="flex justify-center mb-8">
+                <div class="inline-flex items-center gap-2 tag-pill px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest">
+                    <span class="w-1.5 h-1.5 rounded-full bg-coral inline-block animate-pulse"></span>
+                    Growth Marketing Agency
+                </div>
+            </div>
+
+            <!-- Big headline -->
+            <div class="text-center max-w-[900px] mx-auto mb-8">
+                <h1 class="text-ink text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.06] tracking-tight mb-6">
+                    Marketing That <span class="text-gradient">Multiplies</span> Your Revenue
+                </h1>
+                <p class="text-stone-500 text-xl leading-relaxed max-w-[600px] mx-auto">
+                    Performance campaigns, brand storytelling, and conversion systems engineered to turn attention into measurable growth.
+                </p>
+            </div>
+
+            <!-- CTA + social proof -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="contact.html" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-sm text-white hero-gradient hover:opacity-90 transition-all shadow-2xl shadow-violet/30 w-full sm:w-auto justify-center">
+                    Scale My Brand <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#results" class="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-sm text-ink border-2 border-stone-200 hover:border-violet transition-all w-full sm:w-auto justify-center">
+                    See Real Results <i class="fas fa-chart-line text-violet"></i>
+                </a>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white rounded-3xl border border-stone-100 shadow-xl p-8 mb-16">
+                <div class="text-center">
+                    <div class="text-3xl font-extrabold text-ink mb-1"><span class="counter" data-target="340">0</span>%</div>
+                    <div class="text-xs font-bold text-violet uppercase tracking-wide">Avg ROI</div>
+                </div>
+                <div class="text-center border-l border-stone-100">
+                    <div class="text-3xl font-extrabold text-ink mb-1"><span class="counter" data-target="200">0</span>+</div>
+                    <div class="text-xs font-bold text-violet uppercase tracking-wide">Clients Scaled</div>
+                </div>
+                <div class="text-center border-l border-stone-100">
+                    <div class="text-3xl font-extrabold text-ink mb-1">$<span class="counter" data-target="50">0</span>M+</div>
+                    <div class="text-xs font-bold text-violet uppercase tracking-wide">Revenue Generated</div>
+                </div>
+                <div class="text-center border-l border-stone-100">
+                    <div class="text-3xl font-extrabold text-ink mb-1"><span class="counter" data-target="98">0</span>%</div>
+                    <div class="text-xs font-bold text-violet uppercase tracking-wide">Client Retention</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero image strip -->
+        <div class="relative mt-0 w-full h-[300px] sm:h-[380px] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80"
+                alt="Marketing" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-cream via-transparent to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Clients Marquee -->
+    <div class="py-10 bg-white border-y border-stone-100">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <p class="text-center text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-8">Trusted By Growth-Stage Brands</p>
+            <div class="flex justify-around flex-wrap gap-8 items-center">
+                <span class="text-xl font-extrabold text-stone-300 uppercase tracking-widest hover:text-violet transition">Shopify</span>
+                <span class="text-xl font-extrabold text-stone-300 uppercase tracking-widest hover:text-violet transition">HubSpot</span>
+                <span class="text-xl font-extrabold text-stone-300 uppercase tracking-widest hover:text-violet transition">Stripe</span>
+                <span class="text-xl font-extrabold text-stone-300 uppercase tracking-widest hover:text-violet transition">Notion</span>
+                <span class="text-xl font-extrabold text-stone-300 uppercase tracking-widest hover:text-violet transition">Figma</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services — alternating layout -->
+    <section class="py-24 relative" id="services">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="text-center mb-20 reveal-hidden">
+                <div class="inline-flex items-center gap-2 tag-pill px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5">What We Do</div>
+                <h2 class="text-ink text-4xl lg:text-5xl font-extrabold mb-4">Every Channel. <span class="text-gradient">One Strategy.</span></h2>
+                <p class="text-stone-500 max-w-[500px] mx-auto">Integrated marketing systems that compound results across every touchpoint your customers care about.</p>
+            </div>
+
+            <!-- Service rows (alternating) -->
+            <div class="space-y-8">
+                <!-- Row 1: 2 wide + 1 tall -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card-lift bg-white border border-stone-100 rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-violet/10 flex items-center justify-center mb-6"><i class="fas fa-bullseye text-violet text-xl"></i></div>
+                        <h3 class="text-ink text-xl font-bold mb-3">Performance Marketing</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">Paid search, social, and programmatic campaigns optimized for ROAS and LTV, not just clicks.</p>
+                    </div>
+                    <div class="card-lift bg-violet rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center mb-6"><i class="fas fa-search text-white text-xl"></i></div>
+                        <h3 class="text-white text-xl font-bold mb-3">SEO & Content</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Search domination through technical SEO, content clusters, and link strategies that compound over time.</p>
+                    </div>
+                    <div class="card-lift bg-white border border-stone-100 rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-coral/10 flex items-center justify-center mb-6"><i class="fas fa-envelope-open-text text-coral text-xl"></i></div>
+                        <h3 class="text-ink text-xl font-bold mb-3">Email & Lifecycle</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">Automated journeys that nurture leads, activate users, and re-engage churned customers at scale.</p>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card-lift bg-coral rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-6"><i class="fas fa-share-alt text-white text-xl"></i></div>
+                        <h3 class="text-white text-xl font-bold mb-3">Social Media Growth</h3>
+                        <p class="text-white/70 text-sm leading-relaxed">Organic content, creator partnerships, and community-building that turn followers into loyal customers.</p>
+                    </div>
+                    <div class="card-lift bg-white border border-stone-100 rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-violet/10 flex items-center justify-center mb-6"><i class="fas fa-funnel-dollar text-violet text-xl"></i></div>
+                        <h3 class="text-ink text-xl font-bold mb-3">Conversion Rate Optimization</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">A/B testing, landing page design, and funnel analysis that extract maximum revenue from your traffic.</p>
+                    </div>
+                    <div class="card-lift bg-white border border-stone-100 rounded-3xl p-8 reveal-hidden">
+                        <div class="w-12 h-12 rounded-2xl bg-coral/10 flex items-center justify-center mb-6"><i class="fas fa-chart-bar text-coral text-xl"></i></div>
+                        <h3 class="text-ink text-xl font-bold mb-3">Analytics & Attribution</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed">Full-funnel dashboards and multi-touch attribution so you know exactly what's driving revenue.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results / Why Us -->
+    <section class="py-24 bg-ink relative overflow-hidden" id="results">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, #7c3aed 0%, transparent 50%), radial-gradient(circle at 80% 50%, #f97316 0%, transparent 50%);"></div>
+        <div class="w-full max-w-[1320px] mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal-hidden">
+                    <div class="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">Proven Results</div>
+                    <h2 class="text-white text-4xl lg:text-5xl font-extrabold leading-tight mb-6">Numbers That <span class="text-gradient">Tell the Story</span></h2>
+                    <p class="text-white/60 leading-relaxed mb-12">We don't talk about vanity metrics. Every strategy we run is tied directly to revenue, retention, and return on investment.</p>
+                    <!-- Progress bars -->
+                    <div class="space-y-7">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Average ROAS Delivered</span><span class="text-coral font-bold">4.8x</span></div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-violet to-coral rounded-full" style="width:85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Client Revenue Growth (YoY)</span><span class="text-coral font-bold">+340%</span></div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-violet to-coral rounded-full" style="width:92%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Lead Cost Reduction</span><span class="text-coral font-bold">-52%</span></div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-violet to-coral rounded-full" style="width:68%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span class="text-white font-semibold">Organic Traffic Growth</span><span class="text-coral font-bold">+890%</span></div>
+                            <div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-violet to-coral rounded-full" style="width:78%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 reveal-hidden">
+                    <div class="number-bg border border-white/10 rounded-3xl p-8 text-center">
+                        <div class="text-4xl font-extrabold text-white mb-2"><span class="counter" data-target="200">0</span>+</div>
+                        <div class="text-violet text-xs font-bold uppercase tracking-widest">Brands Scaled</div>
+                    </div>
+                    <div class="hero-gradient rounded-3xl p-8 text-center">
+                        <div class="text-4xl font-extrabold text-white mb-2">4.8<span class="text-2xl">x</span></div>
+                        <div class="text-white/70 text-xs font-bold uppercase tracking-widest">Avg ROAS</div>
+                    </div>
+                    <div class="hero-gradient rounded-3xl p-8 text-center">
+                        <div class="text-4xl font-extrabold text-white mb-2">$<span class="counter" data-target="50">0</span>M</div>
+                        <div class="text-white/70 text-xs font-bold uppercase tracking-widest">Ad Spend Managed</div>
+                    </div>
+                    <div class="number-bg border border-white/10 rounded-3xl p-8 text-center">
+                        <div class="text-4xl font-extrabold text-white mb-2"><span class="counter" data-target="8">0</span>+</div>
+                        <div class="text-violet text-xs font-bold uppercase tracking-widest">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="py-24" id="portfolio">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 reveal-hidden">
+                <div>
+                    <div class="inline-flex items-center gap-2 tag-pill px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4">Campaign Work</div>
+                    <h2 class="text-ink text-4xl font-extrabold">Campaigns That <span class="text-gradient">Converted</span></h2>
+                </div>
+                <a href="casestudy.html" class="mt-4 md:mt-0 text-violet text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">All Case Studies <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="Campaign" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-violet text-xs font-bold uppercase tracking-widest mb-2 block">E-Commerce · Paid Social</span>
+                            <h3 class="text-ink text-xl font-bold">6.2x ROAS Black Friday Campaign</h3>
+                            <p class="text-stone-400 text-sm mt-2">$2.1M in revenue from $340K ad spend</p>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-2xl border border-stone-100 flex items-center justify-center text-ink group-hover:bg-violet group-hover:text-white group-hover:border-violet transition-all shrink-0 ml-4"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" alt="Campaign" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-coral text-xs font-bold uppercase tracking-widest mb-2 block">SaaS · SEO + Content</span>
+                            <h3 class="text-ink text-xl font-bold">890% Organic Traffic in 10 Months</h3>
+                            <p class="text-stone-400 text-sm mt-2">From 4K to 40K monthly visitors, zero paid</p>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-2xl border border-stone-100 flex items-center justify-center text-ink group-hover:bg-coral group-hover:text-white group-hover:border-coral transition-all shrink-0 ml-4"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Campaign" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-violet text-xs font-bold uppercase tracking-widest mb-2 block">B2B · Email + LinkedIn</span>
+                            <h3 class="text-ink text-xl font-bold">52% CAC Reduction via Lifecycle</h3>
+                            <p class="text-stone-400 text-sm mt-2">Automated nurture flows that closed $5M+ pipeline</p>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-2xl border border-stone-100 flex items-center justify-center text-ink group-hover:bg-violet group-hover:text-white group-hover:border-violet transition-all shrink-0 ml-4"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="group card-lift bg-violet rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-60 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Campaign" class="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500">
+                    </div>
+                    <div class="p-7 flex justify-between items-end">
+                        <div>
+                            <span class="text-white/60 text-xs font-bold uppercase tracking-widest mb-2 block">DTC · Full Funnel</span>
+                            <h3 class="text-white text-xl font-bold">340% Revenue Growth in 90 Days</h3>
+                            <p class="text-white/50 text-sm mt-2">Omni-channel launch for 0 → $3M ARR brand</p>
+                        </div>
+                        <a href="casestudy.html" class="w-12 h-12 rounded-2xl border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-violet transition-all shrink-0 ml-4"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-stone-50 border-y border-stone-100">
+        <div class="w-full max-w-[1320px] mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 tag-pill px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-12 reveal-hidden">Client Wins</div>
+            <div class="relative max-w-[820px] mx-auto overflow-hidden">
+                <div id="testimonial-track" class="flex transition-transform duration-700 ease-[cubic-bezier(0.2,0,0.2,1)] w-full">
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6">
+                            <div class="absolute -inset-2 bg-violet/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="David" class="relative w-20 h-20 rounded-full border-2 border-violet object-cover">
+                        </div>
+                        <h4 class="text-ink text-xl font-bold mb-1">David Park</h4>
+                        <p class="text-violet text-xs font-bold uppercase tracking-widest mb-6">CMO, ShopScale</p>
+                        <p class="text-ink text-xl sm:text-2xl font-medium leading-relaxed italic max-w-[680px]">"NexAI 10x'd our paid social ROAS in 60 days. Their creative testing framework alone paid for 6 months of their retainer."</p>
+                    </div>
+                    <div class="w-full shrink-0 flex flex-col items-center px-6">
+                        <div class="relative mb-6">
+                            <div class="absolute -inset-2 bg-coral/20 blur-xl rounded-full"></div>
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Maria" class="relative w-20 h-20 rounded-full border-2 border-coral object-cover">
+                        </div>
+                        <h4 class="text-ink text-xl font-bold mb-1">Maria Santos</h4>
+                        <p class="text-coral text-xs font-bold uppercase tracking-widest mb-6">Founder, Bloom DTC</p>
+                        <p class="text-ink text-xl sm:text-2xl font-medium leading-relaxed italic max-w-[680px]">"Our SEO content went from 0 to ranking on page 1 for 200+ keywords in 8 months. The ROI on organic is absurd."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-2 mt-10" id="testimonial-dots">
+                <button class="testi-dot w-6 h-2 rounded-full bg-violet transition-all duration-300"></button>
+                <button class="testi-dot w-2 h-2 rounded-full bg-stone-300 transition-all duration-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="py-24" id="blog">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 reveal-hidden">
+                <div>
+                    <div class="inline-flex items-center gap-2 tag-pill px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-4">Growth Playbooks</div>
+                    <h2 class="text-ink text-4xl font-extrabold">Learn From the <span class="text-gradient">Trenches</span></h2>
+                </div>
+                <a href="blog-single.html" class="mt-4 md:mt-0 text-violet text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">All Posts <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1556761175-5973e8ed5fb5?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog"></div>
+                    <div class="p-7">
+                        <span class="text-violet text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i>Mar 18, 2026</span>
+                        <h3 class="text-ink font-bold text-lg mb-4 leading-tight">The 5 Paid Social Creative Formats Dominating 2026</h3>
+                        <a href="blog-single.html" class="text-violet text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog"></div>
+                    <div class="p-7">
+                        <span class="text-coral text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i>Mar 10, 2026</span>
+                        <h3 class="text-ink font-bold text-lg mb-4 leading-tight">How to Build a Content Moat That Compounds for Years</h3>
+                        <a href="blog-single.html" class="text-violet text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+                <div class="group card-lift bg-white border border-stone-100 rounded-3xl overflow-hidden reveal-hidden">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Blog"></div>
+                    <div class="p-7">
+                        <span class="text-violet text-[10px] font-bold uppercase tracking-widest mb-3 block"><i class="far fa-calendar-alt mr-1"></i>Mar 03, 2026</span>
+                        <h3 class="text-ink font-bold text-lg mb-4 leading-tight">Email Flows That Generate 40%+ of DTC Revenue</h3>
+                        <a href="blog-single.html" class="text-violet text-sm font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">Read More <i class="fas fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 bg-stone-50 border-y border-stone-100" id="faq">
+        <div class="w-full max-w-[800px] mx-auto px-6">
+            <div class="text-center mb-14 reveal-hidden">
+                <div class="inline-flex items-center gap-2 tag-pill px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5">FAQ</div>
+                <h2 class="text-ink text-4xl font-extrabold">Common Questions</h2>
+            </div>
+            <div class="flex flex-col gap-4 reveal-hidden">
+                <div class="faq-item bg-white border border-stone-100 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-ink text-sm hover:text-violet transition-colors text-left">
+                        How quickly can we expect to see results?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-violet"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-stone-500 px-6 pb-6 pt-2 border-t border-stone-50 text-sm leading-relaxed">Paid campaigns typically show meaningful data within 2-4 weeks. SEO and content strategies usually compound over 3-6 months. We set clear milestones at kickoff so you always know what's coming.</div>
+                    </div>
+                </div>
+                <div class="faq-item bg-white border border-stone-100 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-ink text-sm hover:text-violet transition-colors text-left">
+                        What's your minimum engagement?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-violet"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-stone-500 px-6 pb-6 pt-2 border-t border-stone-50 text-sm leading-relaxed">We work on 3-month retainers minimum to ensure enough time to build, test, and optimize. Project-based work is available for specific campaign launches or audits.</div>
+                    </div>
+                </div>
+                <div class="faq-item bg-white border border-stone-100 rounded-2xl overflow-hidden">
+                    <button class="faq-btn w-full flex justify-between items-center font-bold p-6 text-ink text-sm hover:text-violet transition-colors text-left">
+                        Do you work with early-stage or growth-stage companies?
+                        <span class="faq-icon transition-transform duration-300 shrink-0 ml-4"><i class="fas fa-chevron-down text-violet"></i></span>
+                    </button>
+                    <div class="faq-content overflow-hidden transition-all duration-300 max-h-0">
+                        <div class="text-stone-500 px-6 pb-6 pt-2 border-t border-stone-50 text-sm leading-relaxed">Both. We've helped pre-revenue startups build their first customer acquisition playbooks and helped $10M+ ARR companies break through growth plateaus. Strategy adapts to your stage.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="py-24 relative" id="contact">
+        <div class="w-full max-w-[1320px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row rounded-3xl overflow-hidden border border-stone-100 shadow-2xl">
+                <!-- Left -->
+                <div class="w-full lg:w-2/5 hero-gradient p-12 lg:p-16 flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 bg-white/15 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 w-max">Start Growing</div>
+                    <h2 class="text-white text-3xl lg:text-4xl font-extrabold leading-tight mb-4">Let's Build Your Growth Engine</h2>
+                    <p class="text-white/70 leading-relaxed mb-10">Tell us about your brand and goals. We'll come back with a tailored growth plan within 24 hours.</p>
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-envelope text-xl mt-1 text-white/60"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-white/50 mb-1">Email</h5><span class="font-bold text-white">grow@nexai.io</span></div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <i class="fas fa-phone-alt text-xl mt-1 text-white/60"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-white/50 mb-1">Phone</h5><span class="font-bold text-white">+1 (800) 555-GROW</span></div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-10">
+                        <i class="fas fa-map-marker-alt text-xl mt-1 text-white/60"></i>
+                        <div><h5 class="font-black text-xs uppercase tracking-widest text-white/50 mb-1">Location</h5><span class="font-bold text-white">123 Growth Ave, Austin TX</span></div>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-11 h-11 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-violet transition"><i class="fab fa-twitter text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-violet transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-11 h-11 border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-violet transition"><i class="fab fa-instagram text-sm"></i></a>
+                    </div>
+                </div>
+                <!-- Right Form -->
+                <div class="w-full lg:w-3/5 bg-white p-12 lg:p-16">
+                    <form id="contact-form" class="flex flex-col gap-7" novalidate>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">First Name</label>
+                                <input type="text" id="fname" name="fname" required placeholder="Jane"
+                                    class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink placeholder-stone-300 focus:outline-none focus:border-violet transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">First name is required</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">Last Name</label>
+                                <input type="text" id="lname" name="lname" required placeholder="Doe"
+                                    class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink placeholder-stone-300 focus:outline-none focus:border-violet transition text-sm">
+                                <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">Last name is required</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="jane@brand.com"
+                                class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink placeholder-stone-300 focus:outline-none focus:border-violet transition text-sm">
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">Please enter a valid email address</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">Phone Number</label>
+                            <div class="flex gap-3">
+                                <select id="country-code" class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink focus:outline-none focus:border-violet transition w-28 appearance-none cursor-pointer text-sm">
+                                    <option value="+1">🇺🇸 +1</option>
+                                    <option value="+44">🇬🇧 +44</option>
+                                    <option value="+91">🇮🇳 +91</option>
+                                    <option value="+61">🇦🇺 +61</option>
+                                </select>
+                                <input type="tel" id="phone" name="phone" required placeholder="555 000-0000"
+                                    class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink placeholder-stone-300 focus:outline-none focus:border-violet transition flex-1 text-sm">
+                            </div>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">Please enter a valid phone number</span>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">Subject Inquiry</label>
+                            <select id="subject" name="subject" required class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink focus:outline-none focus:border-violet transition appearance-none cursor-pointer text-sm">
+                                <option value="">Select Service</option>
+                                <option value="paid">Performance Marketing</option>
+                                <option value="seo">SEO & Content</option>
+                                <option value="email">Email & Lifecycle</option>
+                                <option value="social">Social Media Growth</option>
+                                <option value="cro">CRO & Analytics</option>
+                            </select>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">Please select a service</span>
+                        </div>
+                        <div class="flex flex-col gap-2 mb-2">
+                            <label class="text-[11px] font-black uppercase tracking-widest text-stone-400">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell us about your brand and growth goals..."
+                                class="bg-stone-50 border border-stone-100 p-4 rounded-xl text-ink placeholder-stone-300 focus:outline-none focus:border-violet transition resize-none text-sm"></textarea>
+                            <span class="error-msg text-[10px] font-black uppercase tracking-widest text-red-500 hidden">Message cannot be empty</span>
+                        </div>
+                        <div id="form-status" class="hidden"></div>
+                        <button type="submit" class="w-full hero-gradient text-white font-black py-5 rounded-xl transition shadow-xl shadow-violet/20 uppercase tracking-widest text-xs hover:opacity-90">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="bg-ink pt-20 pb-12">
+            <div class="w-full max-w-[1320px] mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16 reveal-hidden">
+                    <div class="lg:col-span-4">
+                        <a href="index.html" class="text-white text-2xl font-extrabold tracking-tight mb-6 inline-block">Nex<span class="text-violet">AI</span></a>
+                        <p class="text-stone-500 text-sm pr-10 leading-relaxed mb-8">Growth marketing systems that turn your brand into a revenue machine — built on data, scaled with creativity.</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-violet hover:text-white hover:border-violet transition"><i class="fab fa-twitter text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-violet hover:text-white hover:border-violet transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                            <a href="#" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-stone-500 hover:bg-coral hover:text-white hover:border-coral transition"><i class="fab fa-instagram text-sm"></i></a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Company</h4>
+                        <ul class="flex flex-col gap-4 text-stone-500 text-sm">
+                            <li><a href="about.html" class="hover:text-violet transition">About Us</a></li>
+                            <li><a href="#services" class="hover:text-violet transition">Services</a></li>
+                            <li><a href="#portfolio" class="hover:text-violet transition">Case Studies</a></li>
+                            <li><a href="#blog" class="hover:text-violet transition">Growth Lab</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Support</h4>
+                        <ul class="flex flex-col gap-4 text-stone-500 text-sm">
+                            <li><a href="contact.html" class="hover:text-violet transition">Help Center</a></li>
+                            <li><a href="#faq" class="hover:text-violet transition">FAQ's</a></li>
+                            <li><a href="contact.html" class="hover:text-violet transition">Partnerships</a></li>
+                            <li><a href="#" class="hover:text-violet transition">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="lg:col-span-4 lg:pl-6">
+                        <h4 class="text-white font-black text-xs uppercase tracking-widest mb-8">Subscribe</h4>
+                        <p class="mb-5 text-stone-500 text-sm">Growth playbooks, campaign teardowns, and marketing insights — weekly.</p>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="bg-stone-900 border border-white/10 border-r-0 py-4 px-5 outline-none rounded-l-xl focus:border-violet w-full text-white placeholder-stone-600 transition text-sm">
+                            <button class="hero-gradient text-white px-6 rounded-r-xl transition font-bold"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-white/5 pt-10 text-center text-[10px] font-black uppercase tracking-widest text-stone-600">
+                    <p>&copy; 2026 NexAI Growth Marketing. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        let menuOpen = false;
+        btn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            menu.classList.toggle('opacity-0', !menuOpen);
+            menu.classList.toggle('-translate-y-4', !menuOpen);
+            menu.classList.toggle('pointer-events-none', !menuOpen);
+            btn.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        menu.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            menuOpen = false;
+            menu.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            btn.innerHTML = '<i class="fas fa-bars"></i>';
+        }));
+
+        // Lenis
+        const lenis = new Lenis({ lerp: 0.08, smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('reveal-visible'); revealObserver.unobserve(entry.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-hidden').forEach(el => revealObserver.observe(el));
+
+        // Counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target, target = +el.dataset.target;
+                    let count = 0; const step = Math.ceil(target / 60);
+                    const iv = setInterval(() => { count = Math.min(count + step, target); el.textContent = count; if (count >= target) clearInterval(iv); }, 20);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        // Testimonial slider
+        let slide = 0;
+        const track = document.getElementById('testimonial-track');
+        const dots = document.querySelectorAll('.testi-dot');
+        function goToSlide(i) {
+            slide = i;
+            track.style.transform = `translateX(-${slide * 100}%)`;
+            dots.forEach((d, idx) => {
+                d.classList.toggle('w-6', idx === slide); d.classList.toggle('bg-violet', idx === slide);
+                d.classList.toggle('w-2', idx !== slide); d.classList.toggle('bg-stone-300', idx !== slide);
+            });
+        }
+        dots.forEach((d, i) => d.addEventListener('click', () => goToSlide(i)));
+        setInterval(() => goToSlide((slide + 1) % dots.length), 5000);
+
+        // FAQ
+        document.querySelectorAll('.faq-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                const content = b.nextElementSibling, icon = b.querySelector('.faq-icon');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+                document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+                if (!isOpen) { content.style.maxHeight = content.scrollHeight + 'px'; icon.style.transform = 'rotate(180deg)'; }
+            });
+        });
+
+        // Contact form
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                const inputs = contactForm.querySelectorAll('input[required], textarea[required], select[required]');
+                const status = document.getElementById('form-status');
+                inputs.forEach(input => {
+                    const errorMsg = input.closest('.flex-col').querySelector('.error-msg');
+                    let isInputValid = true;
+                    if (!input.value.trim()) {
+                        isInputValid = false;
+                    } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+                        isInputValid = false;
+                    } else if (input.id === 'phone' && !/^[0-9\s\-]{7,15}$/.test(input.value)) {
+                        isInputValid = false;
+                    }
+                    if (!isInputValid) {
+                        input.classList.add('border-red-400'); input.classList.remove('border-stone-100');
+                        if (errorMsg) errorMsg.classList.remove('hidden'); isValid = false;
+                    } else {
+                        input.classList.remove('border-red-400'); input.classList.add('border-stone-100');
+                        if (errorMsg) errorMsg.classList.add('hidden');
+                    }
+                });
+                if (isValid) {
+                    status.classList.remove('hidden');
+                    status.innerHTML = '<p class="text-green-600 text-xs font-black uppercase tracking-widest p-4 rounded-xl bg-green-50 border border-green-100">✓ Message sent! We\'ll be in touch within 24 hours.</p>';
+                    contactForm.reset();
+                    setTimeout(() => status.classList.add('hidden'), 5000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+.contact {
+    .form-group {
+        margin-bottom: 24px;
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+    }
+
+    .form-control {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--border-radius-sm);
+        padding: 14px 16px;
+        color: var(--text-main);
+        font-family: $primary-font;
+        transition: $transition-speed;
+
+        &:focus {
+            outline: none;
+            border-color: var(--accent-neon);
+            background: rgba(255, 255, 255, 0.06);
+        }
+    }
+}

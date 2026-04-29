@@ -1,0 +1,12 @@
+.glass-card {
+    @include glass-effect;
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    transition: $transition-speed;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba(20, 184, 166, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-neon-glow);
+    }
+}

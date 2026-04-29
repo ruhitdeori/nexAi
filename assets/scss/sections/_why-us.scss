@@ -1,0 +1,19 @@
+.why-us {
+    .check-list {
+        margin-top: 24px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+    }
+
+    .check-icon {
+        width: 20px;
+        height: 20px;
+        color: var(--accent-neon);
+    }
+}

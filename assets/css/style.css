@@ -1,0 +1,473 @@
+/* =========================================================================
+   NEXAI - MASTER STYLESHEET
+   Includes 10 Layout Themes Custom Properties
+   ========================================================================= */
+
+/* Default Agency Setup (Dark Teal) */
+:root {
+    --bg-dark: #0b0f14;
+    --bg-card: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-neon: #14b8a6;
+    --accent-neon-glow: rgba(20, 184, 166, 0.4);
+    --accent-gradient: linear-gradient(135deg, #14b8a6, #10b981);
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    --border-radius-sm: 12px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-pill: 50px;
+    --font-primary: 'Inter', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+/* Theme SaaS (Light Mode, Blue) */
+.theme-saas {
+    --bg-dark: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-neon: #3b82f6;
+    --accent-neon-glow: rgba(59, 130, 246, 0.3);
+    --accent-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+/* Theme Portfolio (Dark, Gold/Yellow) */
+.theme-portfolio {
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --accent-neon: #facc15;
+    --accent-neon-glow: rgba(250, 204, 21, 0.3);
+    --accent-gradient: linear-gradient(135deg, #facc15, #eab308);
+    --border-radius-lg: 8px;
+    /* Sharper */
+}
+
+/* Theme Web3 (Deep Purple, Neon Pink) */
+.theme-web3 {
+    --bg-dark: #0f0a1f;
+    --bg-card: #1a103c;
+    --text-main: #f8fafc;
+    --text-muted: #a78bfa;
+    --accent-neon: #d946ef;
+    --accent-neon-glow: rgba(217, 70, 239, 0.5);
+    --accent-gradient: linear-gradient(135deg, #8b5cf6, #d946ef);
+}
+
+/* Theme Corporate (Professional Blue) */
+.theme-corporate {
+    --bg-dark: #f0f4f8;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent-neon: #0284c7;
+    --accent-neon-glow: rgba(2, 132, 199, 0.3);
+    --accent-gradient: linear-gradient(135deg, #0284c7, #0369a1);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --border-radius-lg: 12px;
+}
+
+/* Theme Marketing (Vibrant Orange) */
+.theme-marketing {
+    --bg-dark: #fafafa;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --accent-neon: #f97316;
+    --accent-neon-glow: rgba(249, 115, 22, 0.3);
+    --accent-gradient: linear-gradient(135deg, #f97316, #ea580c);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --border-radius-pill: 8px;
+}
+
+/* Theme Cybersecurity (Hacker Green) */
+.theme-cyber {
+    --bg-dark: #0a0a0a;
+    --bg-card: #111111;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-neon: #10b981;
+    --accent-neon-glow: rgba(16, 185, 129, 0.4);
+    --accent-gradient: linear-gradient(135deg, #10b981, #059669);
+    --glass-border: rgba(16, 185, 129, 0.2);
+    --font-primary: 'Fira Code', 'Consolas', monospace;
+    --border-radius-sm: 0;
+    --border-radius-md: 0;
+    --border-radius-lg: 0;
+    --border-radius-pill: 0;
+}
+
+/* Theme App Landing (Vibrant Pink/Purple) */
+.theme-app {
+    --bg-dark: #1e1b4b;
+    --bg-card: #2e1065;
+    --text-main: #ffffff;
+    --text-muted: #c4b5fd;
+    --accent-neon: #ec4899;
+    --accent-neon-glow: rgba(236, 72, 153, 0.4);
+    --accent-gradient: linear-gradient(135deg, #ec4899, #8b5cf6);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --border-radius-lg: 32px;
+}
+
+/* Theme Data Analytics (Deep Navy) */
+.theme-data {
+    --bg-dark: #020617;
+    --bg-card: #0f172a;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-neon: #06b6d4;
+    --accent-neon-glow: rgba(6, 182, 212, 0.3);
+    --accent-gradient: linear-gradient(135deg, #06b6d4, #3b82f6);
+    --glass-bg: rgba(15, 23, 42, 0.8);
+}
+
+/* Theme Tech Consulting (Minimal Monochrome/Gold) */
+.theme-consulting {
+    --bg-dark: #ffffff;
+    --bg-card: #f8fafc;
+    --text-main: #000000;
+    --text-muted: #475569;
+    --accent-neon: #b45309;
+    --accent-neon-glow: rgba(180, 83, 9, 0.2);
+    --accent-gradient: linear-gradient(135deg, #b45309, #d97706);
+    --glass-bg: rgba(255, 255, 255, 1);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --border-radius-pill: 4px;
+    --border-radius-lg: 8px;
+    --border-radius-md: 4px;
+    --border-radius-sm: 4px;
+}
+
+/* --- Base & Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(var(--accent-neon-glow), 0.1);
+    color: var(--accent-neon);
+    border-radius: var(--border-radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1px solid var(--accent-neon-glow);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.section-title span {
+    background: var(--accent-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- Components --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-pill);
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--accent-neon-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--accent-neon-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent-neon);
+    color: var(--accent-neon);
+    transform: translateY(-2px);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-neon-glow);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 20px var(--accent-neon-glow);
+}
+
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Header / Navbar --- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 24px 0;
+    transition: var(--transition);
+}
+
+.header.scrolled {
+    padding: 16px 0;
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+}
+
+.logo-dot {
+    color: var(--accent-neon);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-neon);
+}
+
+/* --- Hero Section --- */
+.hero {
+    padding: 180px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-bg-glow {
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-neon-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(80px);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+/* Grid Sections */
+.features-grid,
+.stats-grid,
+.portfolio-grid {
+    display: grid;
+    gap: 24px;
+}
+
+@media (min-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.feature-icon,
+.stat-card .icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    color: var(--accent-neon);
+}
+
+/* Pricing Table specifically for SaaS */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.pricing-card {
+    text-align: center;
+}
+
+.pricing-price {
+    font-size: 3rem;
+    font-weight: 800;
+    margin: 24px 0;
+}
+
+.pricing-list {
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.pricing-list li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pricing-list svg {
+    color: var(--accent-neon);
+    width: 20px;
+    height: 20px;
+}
+
+/* Portfolio Image Grids */
+.portfolio-img-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 75%;
+    overflow: hidden;
+    border-radius: var(--border-radius-md);
+}
+
+.portfolio-img-wrapper img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
